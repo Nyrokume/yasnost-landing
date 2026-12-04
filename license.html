@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Лицензионное соглашение — Ясность</title>
+    <meta name="description" content="Лицензионное соглашение на программу «Ясность»: сервер, консоль и клиент для рабочих ПК." />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon.ico?v=zrachok" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=zrachok" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=zrachok" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=zrachok" />
+    <link rel="apple-touch-icon" href="/apple-touch-180.png?v=zrachok" />
+    <meta property="og:title" content="Лицензионное соглашение — Ясность" />
+    <meta property="og:description" content="Лицензионное соглашение на программу «Ясность»." />
+    <meta property="og:type" content="website" />
+    <script>
+      // тема до первой отрисовки + ?theme=dark|light
+      (function () {
+        try {
+          var q = new URLSearchParams(location.search), k = "yasnost-theme", t = q.get("theme");
+          if (t === "dark" || t === "light") localStorage.setItem(k, t);
+          var s = localStorage.getItem(k) || "system";
+          var d = s === "dark" || (s === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.classList.add(d ? "dark" : "light");
+        } catch (e) {}
+      })();
+      // A/B: локальный бакетинг, ?ab=a|b — принудительно, ?ab=reset — заново
+      (function () {
+        var K = "yasnost-ab", v;
+        try {
+          var q = new URLSearchParams(location.search).get("ab");
+          if (q === "reset") localStorage.removeItem(K);
+          if (q === "a" || q === "b") localStorage.setItem(K, q);
+          v = localStorage.getItem(K);
+          if (v !== "a" && v !== "b") {
+            v = crypto.getRandomValues(new Uint8Array(1))[0] < 128 ? "a" : "b";
+            localStorage.setItem(K, v);
+          }
+        } catch (e) { v = "a"; }
+        document.documentElement.dataset.ab = v;
+      })();
+      // Ошибки: оверлей с перезагрузкой (только свои скрипты), таймаут загрузки 8 с
+      (function () {
+        var shown = false;
+        function show(kind) {
+          if (shown) return; shown = true;
+          var pl = document.getElementById("pl"); if (pl) pl.remove();
+          var off = !navigator.onLine;
+          var el = document.createElement("div");
+          el.id = "err";
+          el.setAttribute("role", "alertdialog");
+          el.setAttribute("aria-labelledby", "err-t");
+          el.innerHTML = '<div class="err-card"><svg viewBox="0 0 512 512" width="44" height="44" aria-hidden="true"><path fill="#0a6fe6" d="M455.2 183.5A212 212 0 1 1 328.5 56.8A42 42 0 0 1 299.8 135.7A128 128 0 1 0 376.3 212.2A42 42 0 0 1 455.2 183.5ZM202 256a54 54 0 1 0 108 0a54 54 0 1 0 -108 0Z"/></svg>' +
+            '<h1 id="err-t">' + (off ? "Нет соединения" : "Страница не загрузилась") + '</h1><p>' +
+            (off ? "Проверьте подключение к сети и обновите страницу." : "Обновите страницу. Если не поможет, откройте документацию — она работает отдельно.") +
+            '</p><div class="err-row"><button type="button" id="err-r">Обновить страницу</button><a href="https://nyrokume.github.io/yasnost-docs/">Документация</a></div></div>';
+          document.body.appendChild(el);
+          var b = document.getElementById("err-r"); b.onclick = function () { location.reload(); }; b.focus();
+          console.error("[yasnost] fallback:", kind);
+        }
+        window.__showError = show;
+        window.addEventListener("error", function (e) {
+          if (!e.filename || e.filename.indexOf(location.origin) !== 0) return;
+          if (e.message === "Script error.") return;
+          show("error");
+        });
+        window.addEventListener("unhandledrejection", function () { show("rejection"); });
+        var boot = setTimeout(function () { show("timeout"); }, 8000);
+        window.__appReady = function () { clearTimeout(boot); };
+        if (/[?&]fail\b/.test(location.search)) setTimeout(function () { show("forced"); }, 300);
+      })();
+    </script>
+    <style>
+      #pl{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#ffffff;transition:opacity .32s cubic-bezier(.2,.7,.2,1),visibility .32s}
+      .dark #pl{background:#090c11}
+      #pl .pl-in{display:flex;align-items:center;gap:16px;color:#15191e}
+      .dark #pl .pl-in{color:#f9fafc}
+      .dark #pl .pl-arc{stroke:#62a2fd}.dark #pl .pl-dot{fill:#62a2fd}
+      #pl .pl-m{width:56px;height:56px;overflow:visible}
+      #pl .pl-arc{stroke-dasharray:919.8 919.8;stroke-dashoffset:919.8;animation:pl-draw .7s cubic-bezier(.65,0,.35,1) forwards}
+      #pl .pl-dot{transform-origin:256px 256px;transform:scale(0);animation:pl-pop .32s .55s cubic-bezier(.2,.7,.2,1.3) forwards}
+      #pl .pl-w{height:24px;width:auto;opacity:0;transform:translateX(-6px);animation:pl-in .4s .45s cubic-bezier(.2,.7,.2,1) forwards}
+      @keyframes pl-draw{to{stroke-dashoffset:0}}@keyframes pl-pop{to{transform:scale(1)}}@keyframes pl-in{to{opacity:1;transform:none}}
+      #pl.out{opacity:0;visibility:hidden}
+      html.pl-repeat #pl .pl-arc,html.pl-repeat #pl .pl-dot,html.pl-repeat #pl .pl-w{animation-duration:.2s;animation-delay:0s}
+      @media (prefers-reduced-motion:reduce){#pl .pl-arc,#pl .pl-dot,#pl .pl-w{animation:none;stroke-dashoffset:0;transform:none;opacity:1}#pl{transition:none}}
+      #err{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:24px;background:#ffffff;font-family:"Onest Variable",system-ui,sans-serif;color:#15191e}
+      .dark #err{background:#090c11;color:#f9fafc}
+      #err .err-card{max-width:440px;background:#f9fafc;border:1px solid #e3e6ec;border-radius:16px;padding:32px}.dark #err .err-card{border-color:#242930}
+      .dark #err .err-card{background:#15191e}
+      #err h1{font-size:24px;line-height:1.2;margin:20px 0 8px}
+      #err p{margin:0;color:#525962;line-height:1.55}
+      .dark #err p{color:#9ba2ac}
+      #err .err-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+      #err button,#err a{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;font:500 15px/1 inherit;text-decoration:none;border:0;cursor:pointer}
+      #err button{background:#0a6fe6;color:#ffffff}
+      #err a{background:#f1f4f7;color:#15191e}
+      .dark #err a{background:#242930;color:#f9fafc}
+      #err button:focus-visible,#err a:focus-visible{outline:2px solid #0a6fe6;outline-offset:2px}
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/license.tsx"></script>
+  </body>
+</html>

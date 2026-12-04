@@ -1,0 +1,44 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Product build/test artefacts
+/bin/
+coverage/
+*.coverprofile
+coverage.out
+console-demo/test-results/
+console-demo/playwright-report/
+/.run/
+*.syso
+__pycache__/
+*.pyc
+
+# Подпись кода: ключ и пароль никогда не в репозитории
+*.pfx
+*.p12
+signing/
+key-pass.txt
+dist
+.DS_Store
