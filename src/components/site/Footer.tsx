@@ -5,12 +5,12 @@ import { DOCS, asset, doc } from "@/lib/links"
 const DOC_LINKS = [
   { href: DOCS, label: "Обзор" },
   { href: doc("roles.html"), label: "Роли и доступ" },
-  { href: doc("functions.html"), label: "Функции" },
-  { href: doc("how.html"), label: "Как это работает" },
-  { href: doc("examples.html"), label: "Примеры" },
-  { href: doc("deploy.html"), label: "Развёртывание" },
-  { href: doc("privacy.html"), label: "Приватность" },
-  { href: doc("spec.html"), label: "Стек" },
+  { href: doc("can.html"), label: "Возможности" },
+  { href: doc("architecture.html"), label: "Как устроено" },
+  { href: doc("policies.html"), label: "Настройки учёта" },
+  { href: doc("install.html"), label: "Установка" },
+  { href: doc("privacy.html"), label: "Что собирается" },
+  { href: doc("requirements.html"), label: "Требования" },
 ]
 
 function Col({ title, links }: { title: string; links: { href: string; label: string }[] }) {
@@ -47,8 +47,8 @@ export function Footer({ home = "" }: { home?: string }) {
           <Col
             title="Справка"
             links={[
-              { href: doc("sources.html"), label: "Нормы и источники" },
-              { href: doc("faq.html"), label: "Частые вопросы" },
+              { href: doc("law.html"), label: "Положение и закон" },
+              { href: doc("faq.html"), label: "Вопросы и ответы" },
               { href: asset("license.html"), label: "Лицензионное соглашение" },
               { href: "https://github.com/Nyrokume/yasnost-docs", label: "Исходники документации" },
             ]}

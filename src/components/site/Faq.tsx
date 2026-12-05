@@ -32,7 +32,7 @@ export function Faq() {
           <h2 className="h-sec text-balance">Частые вопросы</h2>
           <p className="mt-5 max-w-[42ch] text-[18px] leading-relaxed text-muted-foreground">
             Нагрузка, работа без сети, вход, версии сборок и границы текущей версии 1.0.0. Полный список в{" "}
-            <a className="link-grow text-[var(--primary-ink)]" href={doc("faq.html")}>«Вопросах заказчика»</a>.
+            <a className="link-grow text-[var(--primary-ink)]" href={doc("faq.html")}>«Вопросах и ответах»</a>.
           </p>
         </div>
         <Accordion type="single" collapsible defaultValue="q0" className="reveal">

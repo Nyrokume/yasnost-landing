@@ -246,7 +246,7 @@ export function Data() {
             </li>
           ))}
         </ul>
-        <DocLink href={doc("functions.html")} className="reveal mt-8">Что входит в запись дня</DocLink>
+        <DocLink href={doc("data-flow.html")} className="reveal mt-8">Что входит в запись дня</DocLink>
       </div>
     </section>
   )
@@ -405,7 +405,7 @@ export function Rollout() {
             <a href={asset("license.html")} className="text-foreground underline underline-offset-4 hover:text-[var(--primary-ink)]">лицензионное соглашение</a>
             {" "}и ставят программу только после отметки «Принимаю».
           </p>
-          <DocLink href={doc("deploy.html")}>Развёртывание по шагам</DocLink>
+          <DocLink href={doc("install.html")}>Установка по шагам</DocLink>
         </div>
       </div>
     </section>

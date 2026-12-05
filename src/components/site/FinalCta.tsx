@@ -6,10 +6,10 @@ import { Mark } from "./Logo"
 
 const PAGES = [
   { href: doc("roles.html"), t: "Роли и матрица прав" },
-  { href: doc("functions.html"), t: "Функции по требованиям" },
-  { href: doc("examples.html"), t: "Примеры политики и отчётов" },
-  { href: doc("privacy.html"), t: "Приватность и аудит" },
-  { href: doc("deploy.html"), t: "Развёртывание" },
+  { href: doc("can.html"), t: "Что можно и чего нельзя" },
+  { href: doc("policies.html"), t: "Настройки учёта" },
+  { href: doc("privacy.html"), t: "Что собирается" },
+  { href: doc("install.html"), t: "Установка" },
   { href: asset("license.html"), t: "Лицензионное соглашение" },
 ]
 
