@@ -69,34 +69,26 @@ export function Hero() {
   )
 }
 
-/* 2. Зачем запись дня: проблема → что вы получаете → чем подтверждено */
+/* 2. Запись дня: три выгоды, детали в документации */
 const PROBLEMS = [
-  { t: "Руководитель видит день сотрудника без расспросов",
-    p: "На удалёнке «готовил отчёт» не с чем сверить: задача стоит, подтвердить работу нечем.",
-    g: "Лента дня по каждому сотруднику: активное время, простой, паузы, программы.",
-    a: "Минута считается активной, если в ней был ввод. Простой начинается после 5 минут без ввода, порог меняется от 1 до 60. Сотрудник открывает ту же ленту в «Моих данных»." },
-  { t: "ИБ разбирает инцидент по записи, а не по переписке",
-    p: "Документ с бюджетом оказался снаружи. Когда его открывали и была ли флешка, в переписке не найти.",
-    g: "Подключения USB, запуски программ и снимки экрана по времени.",
-    a: "Снимок выдаётся только после записи в журнал аудита с причиной. Журнал связан цепочкой хешей, его копия уходит в SIEM." },
+  { t: "Руководитель видит день без расспросов",
+    d: "Лента дня: активное время, программы и паузы." },
+  { t: "ИБ разбирает инцидент по записи",
+    d: "USB, программы и снимки по времени." },
   { t: "Часы для табеля берутся из записи",
-    p: "Часы собирают по памяти и спорят о них на совещании.",
-    g: "Начало, конец и активное время по дням за любой период. Файл в Excel.",
-    a: "Часы считаются из ввода, а не со слов. Выгрузка просит причину, её видит сотрудник, а запись остаётся в журнале." },
+    d: "Начало, конец и активное время — файл в Excel." },
 ]
 
 export function Problem() {
   return (
     <section id="problem" className="py-20 md:py-28">
       <div className="wrap">
-        <Head title="Спорные вопросы о рабочем дне закрывает запись, а не память" lead="Руководитель, специалист ИБ и расчёт часов опираются на один и тот же день сотрудника. Его видит и сам сотрудник." />
+        <Head title="День виден без расспросов" lead="Руководитель, ИБ и расчёт часов смотрят одну запись. Её видит и сотрудник." />
         <ul className="grid border-t border-border md:grid-cols-3">
           {PROBLEMS.map((c, i) => (
             <li key={c.t} className={cn("reveal flex flex-col border-b border-border py-7 md:border-b-0 md:py-8", i > 0 && "md:border-l md:pl-8", i < 2 && "md:pr-8")}>
               <h3 className="text-[22px] leading-tight font-medium tracking-[-0.02em] text-balance">{c.t}</h3>
-              <p className="mt-3 text-[16px] leading-relaxed text-muted-foreground">{c.p}</p>
-              <p className="mt-4 text-[16px] leading-relaxed font-medium">{c.g}</p>
-              <p className="mt-5 border-t border-border pt-4 text-[16px] leading-relaxed text-muted-foreground">{c.a}</p>
+              <p className="mt-3 text-[16px] leading-relaxed text-muted-foreground">{c.d}</p>
             </li>
           ))}
         </ul>
@@ -131,55 +123,39 @@ export function Solution() {
   )
 }
 
-/* 3а. Первый день: что вы получаете, у каждой функции названа выгода */
-const SIMPLE: { t: string; d: string; note: string }[] = [
-  { t: "Картина дня собирается сама", d: "Подключили компьютер, и агент снимает экран по таймеру: по умолчанию раз в 10 минут, для отдела от 1 до 120.", note: "Из того же потока считаются активное время, простой и время «не по работе». Отдельно настраивать ничего не нужно." },
-  { t: "Весь парк на одном экране", d: "«Экраны» показывают плитки компьютеров с последним снимком. Клик открывает снимок крупно.", note: "Снимок выдаётся после записи в журнал аудита, и вы называете причину. Веб-камеру система не использует." },
-  { t: "Проверка сейчас, без ожидания таймера", d: "В живом просмотре кадры идут каждые 2, 5, 10 или 30 секунд. Закрыли просмотр, и через полминуты агент вернулся к таймеру.", note: "Сотрудник видит «Ваш экран сейчас смотрят» с первого кадра. Отключить это нельзя." },
-  { t: "Разбор задним числом без уборки диска", d: "«Архив» показывает снимки компьютера по дням с ползунком времени. Они хранятся до 90 дней, но не больше 3 ГБ на компьютер: новые вытесняют самые старые.", note: "Чистить вручную не нужно. Срок и лимит меняются в настройках." },
+/* 3а. Первый день: что вы получаете */
+const SIMPLE: { t: string; d: string }[] = [
+  { t: "Картина дня собирается сама", d: "Снимки раз в 10 минут, из них считается день." },
+  { t: "Весь парк на одном экране", d: "Плитки компьютеров с последним снимком." },
+  { t: "Проверка без ожидания таймера", d: "Живой просмотр. Сотрудник видит уведомление." },
+  { t: "Разбор без уборки диска", d: "Снимки до 90 дней, не больше 3 ГБ на компьютер." },
 ]
 
 export function Simple() {
   return (
     <section id="simple" className="border-t border-border py-20 md:py-28">
       <div className="wrap">
-        <Head title="Что вы получаете в первый день"
-          lead="Подключили отдел, и в меню «Наблюдение» сразу четыре раздела. Остальное свёрнуто в «Расширенное» и до первого вопроса не мешает." />
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-14">
+        <Head title="Что вы получаете в первый день" lead="Подключили отдел — и четыре раздела уже работают." />
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-start lg:gap-14">
           <ol className="grid gap-x-8 gap-y-9 sm:grid-cols-2">
             {SIMPLE.map((s) => (
               <li key={s.t} className="reveal flex flex-col border-t border-border pt-5">
                 <h3 className="text-[22px] leading-tight font-medium tracking-[-0.02em] text-balance">{s.t}</h3>
-                <p className="mt-3 text-[16px] leading-relaxed">{s.d}</p>
-                <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{s.note}</p>
+                <p className="mt-3 text-[16px] leading-relaxed text-muted-foreground">{s.d}</p>
               </li>
             ))}
           </ol>
-          <div className="reveal flex flex-col gap-6">
-            <figure className="rounded-[16px] border border-border bg-card p-6" aria-label="Пример уведомления сотруднику">
-              <figcaption className="text-[14px] font-medium text-muted-foreground">Что увидит сотрудник, когда вы откроете его экран</figcaption>
-              <div className="mt-4 rounded-[12px] border border-[var(--soft-line)] bg-[var(--primary-soft)] p-4">
-                <div className="flex items-center gap-3">
-                  <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"><Monitor className="size-[18px]" aria-hidden="true" /></span>
-                  <div>
-                    <p className="text-[16px] font-medium">Ваш экран сейчас смотрят</p>
-                    <p className="text-[14px] text-muted-foreground">Записано в журнале. Подробности — в «Мои данные».</p>
-                  </div>
+          <figure className="reveal rounded-[16px] border border-border bg-card p-6" aria-label="Уведомление сотруднику">
+            <div className="rounded-[12px] border border-[var(--soft-line)] bg-[var(--primary-soft)] p-4">
+              <div className="flex items-center gap-3">
+                <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"><Monitor className="size-[18px]" aria-hidden="true" /></span>
+                <div>
+                  <p className="text-[16px] font-medium">Ваш экран сейчас смотрят</p>
+                  <p className="text-[14px] text-muted-foreground">Отключить это нельзя.</p>
                 </div>
               </div>
-              <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">Просмотр без уведомления невозможен: оно строится из журнала просмотров. Нет записи, нет и просмотра.</p>
-            </figure>
-            <figure className="rounded-[16px] border border-border bg-card p-6" aria-label="Схема кольцевого архива">
-              <figcaption className="text-[14px] font-medium text-muted-foreground">Кольцевой архив: лимит места на компьютер</figcaption>
-              <div className="mt-4 flex h-10 items-stretch gap-1" aria-hidden="true">
-                {Array.from({ length: 16 }).map((_, k) => (
-                  <span key={k} className="flex-1 rounded-[3px] bg-primary" style={{ opacity: k < 3 ? 0.18 : 0.35 + (k / 16) * 0.65 }} />
-                ))}
-              </div>
-              <div className="mt-2 flex justify-between text-[13px] text-muted-foreground"><span>старые уходят первыми</span><span>новые</span></div>
-              <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">Пример: занято 2,4 из 3 ГБ. Когда место кончится, самые старые кадры уступят его новым.</p>
-            </figure>
-          </div>
+            </div>
+          </figure>
         </div>
         <DocLink href={doc("install-client.html")} className="reveal mt-10">Как подключить первый отдел</DocLink>
       </div>
@@ -227,22 +203,19 @@ export function Product() {
   )
 }
 
-/* 5. Данные и то, что из них считается: у каждой цифры есть исходная запись */
+/* 5. Цифры дня, без повтора USB и табеля из блока записи */
 const METRICS = [
-  ["Сколько реально работали", "Активное время: минуты, в которых был ввод. Нажатия клавиш не записываются, только факт «ввод был». Простой, паузы и перерывы показаны отдельно."],
-  ["Когда начался и закончился день", "Границы дня: первый и последний ввод. Из них собирается табель. Вне рабочего времени из настроек агент ничего не собирает."],
-  ["На что уходит время", "Программы: каждое окно относится к рабочему, нейтральному или непрофильному времени, для браузера смотрят домен. Правила меняет специалист ИБ, цифры пересчитываются."],
-  ["Что было на экране", "Снимки: раз в 10 минут по умолчанию, для отдела от 1 до 120. Хранятся 90 дней, пока срок не изменён. Окна из списка, по умолчанию Telegram, размываются на компьютере до отправки."],
-  ["Откуда мог уйти файл", "Устройства: подключения и отключения USB, запуски программ. Система ничего не блокирует, она записывает, чтобы разбор шёл по фактам."],
-  ["Отчёт там, где его ждут", "Выгрузка: табель в Excel с указанием причины. События и копия журнала аудита уходят в SIEM, отделы и руководители подтягиваются из Active Directory."],
+  ["Сколько реально работали", "Активное время, простой и паузы. Балла продуктивности нет."],
+  ["На что уходит время", "Программы: рабочее, нейтральное и непрофильное."],
+  ["Что было на экране", "Мессенджеры размываются на компьютере до отправки."],
 ]
 
 export function Data() {
   return (
     <section id="data" className="border-t border-border bg-card py-20 md:py-28">
       <div className="wrap">
-        <Head title="Цифры, у которых есть исходная запись" lead="Время показано как есть: рабочее, нейтральное, непрофильное и простой. Единого балла по людям нет, а у каждой цифры есть события, из которых её посчитали." />
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <Head title="Цифры можно сверить" lead="Время показано как есть, единого балла по людям нет." />
+        <ul className="grid gap-4 md:grid-cols-3">
           {METRICS.map(([t, d]) => (
             <li key={t} className="reveal rounded-[16px] border border-border bg-background p-6">
               <h3 className="text-[20px] leading-tight font-medium tracking-[-0.02em] text-balance">{t}</h3>
@@ -250,7 +223,7 @@ export function Data() {
             </li>
           ))}
         </ul>
-        <DocLink href={doc("data-flow.html")} className="reveal mt-8">Что входит в запись дня</DocLink>
+        <DocLink href={doc("data-flow.html")} className="reveal mt-8">Как считается день</DocLink>
       </div>
     </section>
   )
