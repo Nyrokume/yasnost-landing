@@ -308,7 +308,7 @@ export function Safety() {
           </SafeCard>
           <SafeCard icon={Server} title="Данные остаются в вашей сети">
             <p className="mt-3 text-[16px] leading-relaxed text-muted-foreground">
-              Сервер, база и снимки стоят в контуре компании, облачной версии нет. Наружу система обращается только к вашим Active Directory и SIEM. Соединение открывает агент, а сервер команд на ПК не выполняет.
+              Сервер, база и снимки стоят в контуре компании, облачной версии нет. Наружу система обращается только к вашим Active Directory и SIEM. Соединение открывает агент: сервер сам к компьютеру не подключается.
             </p>
           </SafeCard>
           <SafeCard icon={Ban} title="Чего агент не собирает">
@@ -325,6 +325,9 @@ export function Safety() {
             </p>
           </SafeCard>
         </div>
+        <p className="reveal mt-8 max-w-[72ch] text-[16px] leading-relaxed">
+          Администратор может удалённо перезагрузить, выключить или перевести в сон компьютер, заблокировать экран и открыть проводник. Запускать другие программы и произвольные команды нельзя.
+        </p>
         <div className="reveal mt-4 rounded-[16px] border border-border p-5 sm:p-8">
           <ValueDiagram />
         </div>
