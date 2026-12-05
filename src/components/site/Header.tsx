@@ -8,7 +8,7 @@ import { track } from "@/lib/ab"
 
 export const NAV = [
   { href: "#solution", label: "Что делает" },
-  { href: "#simple", label: "Простой режим" },
+  { href: "#simple", label: "Первый день" },
   { href: "#product", label: "Как выглядит" },
   { href: "#data", label: "Данные" },
   { href: "#open", label: "Безопасность" },
