@@ -1,6 +1,6 @@
 import agreement from "../../legal/LICENSE-AGREEMENT.ru.md?raw"
 
-export type LicenseBlock = { kind: "h" | "li" | "p"; text: string }
+export type LicenseBlock = { kind: "h" | "li" | "p" | "note"; text: string; id?: string; num?: string }
 
 // Текст соглашения — один источник, legal/LICENSE-AGREEMENT.ru.md; его же показывают установщики, консоль и клиент.
 export const LICENSE_TEXT: string = agreement
@@ -11,15 +11,23 @@ export function licenseMeta(md: string = LICENSE_TEXT) {
   return { title, version: pick("Версия"), date: pick("Дата") }
 }
 
-// Markdown → заголовки разделов, пункты, абзацы. Строки «Версия:» и «Дата:» показываются отдельно.
+// Markdown → заголовки разделов (с якорями s1…), пункты, абзацы. Строки «Версия:» и «Дата:» показываются отдельно.
+// Абзац, начинающийся с «Редакция», — заметка вверху; номер пункта «1.1.» отделяется от текста.
 export function licenseBlocks(md: string = LICENSE_TEXT): LicenseBlock[] {
   const out: LicenseBlock[] = []
   for (const raw of md.split("\n")) {
     const l = raw.trim()
     if (!l || l.startsWith("# ") || /^(Версия|Дата):/.test(l)) continue
-    if (l.startsWith("## ")) out.push({ kind: "h", text: l.slice(3) })
-    else if (l.startsWith("- ")) out.push({ kind: "li", text: l.slice(2) })
-    else out.push({ kind: "p", text: l })
+    if (l.startsWith("## ")) {
+      const text = l.slice(3)
+      const n = text.match(/^(\d+)\./)?.[1]
+      out.push({ kind: "h", text, id: n ? `s${n}` : undefined })
+    } else if (l.startsWith("- ")) out.push({ kind: "li", text: l.slice(2) })
+    else if (/^Редакция\s/.test(l)) out.push({ kind: "note", text: l })
+    else {
+      const m = l.match(/^(\d+\.\d+)\.\s+(.*)$/)
+      out.push(m ? { kind: "p", num: m[1], text: m[2] } : { kind: "p", text: l })
+    }
   }
   return out
 }
