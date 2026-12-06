@@ -54,7 +54,7 @@ export function Header() {
           <ThemeToggle />
           <Button asChild variant="outline" className="hidden sm:inline-flex">
             <a href={DEMO} onClick={() => track("cta", { where: "header-demo" })}>
-              Панель консоли
+              Описание консоли
             </a>
           </Button>
           <Button asChild className="hidden sm:inline-flex">
@@ -84,7 +84,7 @@ export function Header() {
                 ))}
                 <Button asChild size="lg" variant="outline" className="mt-4">
                   <a href={DEMO} onClick={() => track("cta", { where: "sheet-demo" })}>
-                    Панель консоли
+                    Описание консоли
                   </a>
                 </Button>
                 <Button asChild size="lg" className="mt-4">
