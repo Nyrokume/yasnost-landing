@@ -166,8 +166,8 @@ export function Simple() {
 /* 4. Панель такой, какая она сейчас: снимки реальной консоли на тестовом сервере */
 const PANEL: [ScreenId, string, string][] = [
   ["panel-departments", "Отделы", "Дерево отделов, руководитель, компьютеры и коды подключения в одном окне."],
-  ["panel-design", "Четыре стиля", "Стандарт, Плотный, Мягкий и Пульт. Стиль выбирает каждый пользователь для себя."],
-  ["panel-install", "Установка", "Пакеты для компьютеров и проверка сервера: база, диск, часовой пояс, сертификат."],
+  ["panel-now", "Сейчас", "Плитки компьютеров с последним снимком. Компьютер без сотрудника подписан «Без сотрудника», рядом кнопка «Привязать»."],
+  ["panel-install", "Установка", "Установщики для компьютеров по отделам и проверка сервера: база, диск, часовой пояс, сертификат."],
   ["panel-login", "Вход", "Логин и пароль, при включённой двухфакторной проверке ещё код из приложения."],
 ]
 
@@ -178,7 +178,7 @@ export function Product() {
         <Head title="Панель управления" lead="Снимки сделаны на тестовом сервере. Сотрудники и отделы на них вымышлены." />
         <div className="stage reveal grid gap-10 p-6 sm:p-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:p-12">
           <div>
-            <p className="max-w-[16ch] text-[clamp(30px,3.2vw,44px)] leading-[1.08] font-medium tracking-[-0.03em]">Свои настройки для каждого отдела.</p>
+            <p className="max-w-[16ch] text-[clamp(30px,3.2vw,44px)] leading-[1.08] font-medium tracking-[-0.03em]">Свои настройки для каждого отдела</p>
             <p className="mt-4 max-w-[44ch] text-[16px] leading-relaxed text-muted-foreground">Черновик, версии и кнопка «Применить». Компьютеры отдела получают новую версию сами, прежнюю можно вернуть.</p>
             <Button asChild size="lg" className="mt-8 h-12 px-6 text-[16px]">
               <a href={DEMO} onClick={() => track("cta", { where: "product-demo" })}>
@@ -333,7 +333,7 @@ const STEPS = [
     ui: <div className="rounded-[10px] border border-border bg-muted p-3 text-[13px]"><div>Бухгалтерия</div><div>Отдел продаж</div><div className="pl-4 text-muted-foreground">Розница</div></div> },
   { v: "Выпустите код подключения", d: "В отделе нажмите «Создать код». Панель покажет команду для установки на компьютер. У кода есть срок и лимит компьютеров, отозвать его можно в любой момент.",
     ui: <div className="rounded-[10px] border border-border bg-muted p-3 text-[13px]">Код создан<span className="block text-muted-foreground">Бухгалтерия, 1 компьютер</span></div> },
-  { v: "Поставьте клиент", d: "Установщик клиента открывает окно, куда вставляют код. Для массовой раскатки есть MSI с ключом /quiet, на Linux — .deb и .rpm. Пакеты выдаёт раздел «Установка» вашей панели.",
+  { v: "Поставьте клиент", d: "Установщик клиента открывает окно, куда вставляют код. Для массовой раскатки есть MSI с ключом /quiet, на Linux — .deb и .rpm. Пакеты выдаёт раздел «Установка» вашей панели. Windows может предупредить, что издатель неизвестен: установщик пока без цифровой подписи. Нажмите «Подробнее», затем «Выполнить в любом случае».",
     ui: <div className="rounded-[10px] border border-border bg-muted p-3 text-[13px]">Установка программ<span className="block text-muted-foreground">Пакет для Windows, x64</span></div> },
 ]
 

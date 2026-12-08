@@ -8,7 +8,7 @@ export type ScreenId =
   | "role-manager"     // вкладка «Руководитель»: табель отдела
   | "role-ib"          // вкладка «Специалист ИБ»: правила и оповещения
   | "role-hr"          // вкладка «HR»: ознакомление с положением
-  | "panel-policies" | "panel-departments" | "panel-design" | "panel-install" | "panel-login"
+  | "panel-policies" | "panel-departments" | "panel-now" | "panel-install" | "panel-login"
   | "role-employee"    // вкладка «Сотрудник»: «Что обо мне собирается»
 
 /** Область метки на снимке: [x, y, ширина, высота] в долях от размеров снимка. */
@@ -28,10 +28,10 @@ export const SCREENS: Record<ScreenId, ScreenAsset> = {
   "role-manager": { base: "screens/role-manager", width: 1008, height: 762, alt: "Табель отдела продаж за неделю 23–27 ноября: начало, конец и активное время" },
   "role-ib": { base: "screens/role-ib", width: 1008, height: 424, alt: "Правила и оповещения специалиста ИБ: USB вне белого списка, запуск ПО из списка, активность вне графика" },
   "role-hr": { base: "screens/role-hr", width: 1008, height: 762, alt: "Ознакомление с положением о мониторинге: кто ознакомлен и когда, кнопка «Отметить»" },
-  "panel-policies": { base: "screens/panel-policies", width: 1280, height: 800, alt: "Консоль «Ясность», «Настройки учёта»: профиль «Отдел продаж», сбор данных и время учёта, кнопка «Настроить»" },
-  "panel-departments": { base: "screens/panel-departments", width: 1280, height: 800, alt: "Консоль «Ясность», «Отделы»: дерево отделов, руководитель и коды подключения" },
-  "panel-design": { base: "screens/panel-design", width: 1280, height: 800, alt: "Консоль «Ясность», «Дизайн»: четыре стиля — Стандарт, Плотный, Мягкий и Пульт" },
-  "panel-install": { base: "screens/panel-install", width: 1280, height: 800, alt: "Консоль «Ясность», «Установка»: пакеты для компьютеров и проверка сервера" },
+  "panel-policies": { base: "screens/panel-policies", width: 1440, height: 900, alt: "Консоль «Ясность», «Настройки учёта»: профиль «По умолчанию», разделы настроек и сбор данных, кнопка «Настроить»" },
+  "panel-departments": { base: "screens/panel-departments", width: 1440, height: 900, alt: "Консоль «Ясность», «Отделы»: дерево отделов, руководитель и действующие коды подключения" },
+  "panel-now": { base: "screens/panel-now", width: 1440, height: 900, alt: "Консоль «Ясность», «Сейчас»: плитки компьютеров с последним снимком, новое меню слева, плитка «Без сотрудника» с кнопкой «Привязать»" },
+  "panel-install": { base: "screens/panel-install", width: 1440, height: 900, alt: "Консоль «Ясность», «Установка»: вкладки «Установщик», «Что записывает», «Пакеты», «Проверка сервера», установщик для компьютера выбранного отдела и подсказка о неподписанном установщике" },
   "panel-login": { base: "screens/panel-login", width: 1280, height: 800, alt: "Окно входа в консоль «Ясность»: логин, пароль и кнопка «Войти»" },
   "role-employee": { base: "screens/role-employee", width: 1008, height: 862, alt: "Экран сотрудника «Что обо мне собирается»: что собирается, что не собирается никогда, мой день и мои снимки" },
 }
