@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetClose } from "@/components/ui/sheet"
 import { useTheme } from "@/components/theme-provider"
 import { Logo } from "./Logo"
-import { DOCS, DEMO } from "@/lib/links"
+import { DOCS } from "@/lib/links"
 import { track } from "@/lib/ab"
 
 export const NAV = [
@@ -52,11 +52,6 @@ export function Header() {
         </nav>
         <div className="ml-auto flex items-center gap-1.5 lg:ml-0">
           <ThemeToggle />
-          <Button asChild variant="outline" className="hidden sm:inline-flex">
-            <a href={DEMO} onClick={() => track("cta", { where: "header-demo" })}>
-              Описание консоли
-            </a>
-          </Button>
           <Button asChild className="hidden sm:inline-flex">
             <a href={DOCS} onClick={() => track("cta", { where: "header" })}>
                             Документация
@@ -82,11 +77,6 @@ export function Header() {
                     </a>
                   </SheetClose>
                 ))}
-                <Button asChild size="lg" variant="outline" className="mt-4">
-                  <a href={DEMO} onClick={() => track("cta", { where: "sheet-demo" })}>
-                    Описание консоли
-                  </a>
-                </Button>
                 <Button asChild size="lg" className="mt-4">
                   <a href={DOCS} onClick={() => track("cta", { where: "sheet" })}>
                     Документация

@@ -6,7 +6,7 @@ import { Screen } from "./Screen"
 import type { ScreenId } from "@/lib/screens"
 import { ValueDiagram } from "./ValueDiagram"
 import { copy, getVariant, track } from "@/lib/ab"
-import { DEMO, asset, doc } from "@/lib/links"
+import { asset, doc } from "@/lib/links"
 import { cn } from "@/lib/utils"
 
 function DocLink({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
@@ -45,7 +45,7 @@ export function Hero() {
           <h1 className="text-balance text-[clamp(34px,4.2vw,56px)] leading-[1.06] font-medium tracking-[-0.035em]" data-ab-slot="h1">{c.h1}</h1>
           <div className="mt-8 flex flex-wrap items-center justify-start gap-x-6 gap-y-3">
             <Button asChild size="lg" className="h-12 px-6 text-[16px]">
-              <a href={DEMO} onClick={() => track("cta", { where: "hero", offer: c.offer })}>
+              <a href="#product" onClick={() => track("cta", { where: "hero", offer: c.offer })}>
                 {c.cta}
                 <ArrowRight data-icon="inline-end" />
               </a>
@@ -180,12 +180,6 @@ export function Product() {
           <div>
             <p className="max-w-[16ch] text-[clamp(30px,3.2vw,44px)] leading-[1.08] font-medium tracking-[-0.03em]">Свои настройки для каждого отдела</p>
             <p className="mt-4 max-w-[44ch] text-[16px] leading-relaxed text-muted-foreground">Черновик, версии и кнопка «Применить». Компьютеры отдела получают новую версию сами, прежнюю можно вернуть.</p>
-            <Button asChild size="lg" className="mt-8 h-12 px-6 text-[16px]">
-              <a href={DEMO} onClick={() => track("cta", { where: "product-demo" })}>
-                Описание консоли
-                <ArrowRight data-icon="inline-end" />
-              </a>
-            </Button>
           </div>
           <Screen id="panel-policies"><span /></Screen>
         </div>

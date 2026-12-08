@@ -24,7 +24,7 @@ export function Screen({ id, children, className, marks = false }: { id: ScreenI
   const a = SCREENS[id]
   const m = useMarks()
   if (!a) return <div data-screen={id} className={className}>{children}</div>
-  // Снимки сняты с демо-консоли: люди, отделы и документы на них вымышлены — так и подписываем, и в alt тоже.
+  // Снимки сняты на тестовом сервере: люди, отделы и документы на них вымышлены — так и подписываем, и в alt тоже.
   const alt = `${SAMPLE}. ${a.alt}`
   const zones = marks && a.zones ? Object.entries(a.zones).map(([n, r]) => [Number(n), r] as const) : []
   return (
