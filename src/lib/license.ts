@@ -12,7 +12,7 @@ export function licenseMeta(md: string = LICENSE_TEXT) {
 }
 
 // Markdown → заголовки разделов (с якорями s1…), пункты, абзацы. Строки «Версия:» и «Дата:» показываются отдельно.
-// Абзац, начинающийся с «Редакция», — заметка вверху; номер пункта «1.1.» отделяется от текста.
+// Абзац, начинающийся с «Редакция» или «Реквизиты», — заметка вверху; номер пункта «1.1.» отделяется от текста.
 export function licenseBlocks(md: string = LICENSE_TEXT): LicenseBlock[] {
   const out: LicenseBlock[] = []
   for (const raw of md.split("\n")) {
@@ -23,7 +23,7 @@ export function licenseBlocks(md: string = LICENSE_TEXT): LicenseBlock[] {
       const n = text.match(/^(\d+)\./)?.[1]
       out.push({ kind: "h", text, id: n ? `s${n}` : undefined })
     } else if (l.startsWith("- ")) out.push({ kind: "li", text: l.slice(2) })
-    else if (/^Редакция\s/.test(l)) out.push({ kind: "note", text: l })
+    else if (/^(Редакция|Реквизиты)\s/.test(l)) out.push({ kind: "note", text: l })
     else {
       const m = l.match(/^(\d+\.\d+)\.\s+(.*)$/)
       out.push(m ? { kind: "p", num: m[1], text: m[2] } : { kind: "p", text: l })
