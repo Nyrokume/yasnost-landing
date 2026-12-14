@@ -1,7 +1,15 @@
 import { useEffect, useRef, useState, type ReactNode } from "react"
-import { ArrowRight, ArrowUpRight, Ban, Monitor, LayoutDashboard, UserRound, ShieldCheck, Server } from "lucide-react"
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Ban,
+  Check,
+  LayoutDashboard,
+  Monitor,
+  ShieldCheck,
+  UserRound,
+} from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Mark } from "./Logo"
 import { Screen } from "./Screen"
 import type { ScreenId } from "@/lib/screens"
 import { ValueDiagram } from "./ValueDiagram"
@@ -18,49 +26,76 @@ function DocLink({ href, children, className }: { href: string; children: ReactN
   )
 }
 
-/** Заголовок блока: вопрос посетителя → ответ; лид продолжает мысль и ведёт к содержимому. */
-function Head({ title, lead, className }: { title: ReactNode; lead?: ReactNode; className?: string }) {
-  return (
-    <div className={cn("reveal mb-10 max-w-[860px] md:mb-14", className)}>
-      <h2 className="h-sec text-balance">{title}</h2>
-      {lead && <p className="mt-5 max-w-[64ch] text-[18px] leading-relaxed text-muted-foreground">{lead}</p>}
-    </div>
-  )
-}
-
-/* 1. Что это и для кого */
-const FACTS = [
-  ["Для кого", "Руководители подразделений, специалисты ИБ и HR в компаниях, где сотрудники работают за Windows."],
-  ["Где работает", "Сервер стоит в вашей сети: на Windows ставится одним установщиком, на Linux — пакетом .deb или архивом. Агент ставится на Windows (MSI или установщик с окном) и на Linux (.deb, .rpm). Облачной версии нет."],
-  ["С чем связан", "Отделы и руководителей можно подтянуть из Active Directory, события и журнал аудита отправляются в SIEM, табель выгружается в Excel."],
-]
+/* ─── 1. Hero: один блок с призывом ─── */
 
 export function Hero() {
   const c = copy[getVariant()]
   return (
-    <section id="top" className="border-b border-border pt-16 pb-16 md:pt-24 md:pb-24">
-      <div className="wrap relative">
-        <Mark className="pointer-events-none absolute top-0 right-0 hidden size-[300px] xl:block 2xl:size-[340px]" />
-        <div className="max-w-[40rem] xl:min-h-[300px] 2xl:min-h-[340px]">
-          <h1 className="text-balance text-[clamp(34px,4.2vw,56px)] leading-[1.06] font-medium tracking-[-0.035em]" data-ab-slot="h1">{c.h1}</h1>
-          <div className="mt-8 flex flex-wrap items-center justify-start gap-x-6 gap-y-3">
-            <Button asChild size="lg" className="h-12 px-6 text-[16px]">
+    <section id="top" className="border-b border-border pt-16 pb-16 md:pt-24 md:pb-28">
+      <div className="wrap">
+        <div className="reveal max-w-[40rem]">
+          <h1 className="display mt-5 text-balance" data-ab-slot="h1">
+            {c.h1}
+          </h1>
+          <p className="mt-6 max-w-[36ch] text-[18px] leading-relaxed text-muted-foreground md:text-[19px]">
+            Сервер в вашей сети. Агент на рабочих компьютерах. День собирается сам: для табеля, руководителя и разбора инцидента.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <Button asChild size="lg" className="h-12 px-7 text-[16px]">
               <a href="#product" onClick={() => track("cta", { where: "hero", offer: c.offer })}>
                 {c.cta}
                 <ArrowRight data-icon="inline-end" />
               </a>
             </Button>
-            <a href="#deploy" onClick={() => track("cta", { where: "hero-deploy", offer: c.offer })} className="group inline-flex items-center gap-1.5 text-[16px] font-medium">
+            <a
+              href="#deploy"
+              onClick={() => track("cta", { where: "hero-deploy", offer: c.offer })}
+              className="group inline-flex items-center gap-1.5 text-[16px] font-medium"
+            >
               <span className="link-grow">Как внедрить</span>
               <ArrowRight className="size-4 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
             </a>
           </div>
         </div>
-        <dl className="mt-14 grid gap-6 border-t border-border pt-8 sm:grid-cols-3 md:mt-20">
+      </div>
+    </section>
+  )
+}
+
+/* ─── 2. ЦА: компактная полоса ─── */
+
+const ROLES = ["Руководитель", "ИБ", "HR"]
+const FACTS = [
+  ["Контур", "Сервер только в вашей сети, облака нет"],
+  ["Платформы", "Сервер и агент для Windows и Linux"],
+  ["Связки", "Active Directory, SIEM, Excel"],
+]
+
+export function Audience() {
+  return (
+    <section id="audience" className="border-b border-border bg-card">
+      <div className="wrap flex flex-col gap-8 py-10 md:flex-row md:items-center md:justify-between md:gap-12 md:py-12">
+        <div className="reveal shrink-0">
+          <p className="text-[14px] font-medium text-muted-foreground">Для кого</p>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {ROLES.map((r) => (
+              <li
+                key={r}
+                className="rounded-md bg-[var(--primary-soft)] px-3.5 py-1.5 text-[15px] font-medium text-[var(--primary-ink)]"
+              >
+                {r}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 max-w-[36ch] text-[15px] leading-relaxed text-muted-foreground">
+            Компании, где сотрудники работают за Windows. Агент для Linux тоже есть.
+          </p>
+        </div>
+        <dl className="reveal grid flex-1 gap-6 sm:grid-cols-3 sm:gap-8">
           {FACTS.map(([t, d]) => (
-            <div key={t}>
-              <dt className="text-[15px] font-medium">{t}</dt>
-              <dd className="mt-1.5 text-[15px] leading-relaxed text-muted-foreground">{d}</dd>
+            <div key={t} className="border-l border-border pl-4">
+              <dt className="text-[14px] font-medium text-muted-foreground">{t}</dt>
+              <dd className="mt-1.5 text-[16px] leading-snug font-medium">{d}</dd>
             </div>
           ))}
         </dl>
@@ -69,51 +104,88 @@ export function Hero() {
   )
 }
 
-/* 2. Запись дня: три выгоды, детали в документации */
-const PROBLEMS = [
-  { t: "Руководитель видит день без расспросов",
-    d: "Лента дня: активное время, программы и паузы." },
-  { t: "ИБ разбирает инцидент по записи",
-    d: "USB, программы и снимки по времени." },
-  { t: "Часы для табеля берутся из записи",
-    d: "Начало, конец и активное время — файл в Excel." },
-]
+/* ─── 3. Преимущества: bento ─── */
 
-export function Problem() {
+export function Advantages() {
   return (
-    <section id="problem" className="py-20 md:py-28">
+    <section id="simple" className="py-20 md:py-28">
       <div className="wrap">
-        <Head title="Одна запись — для руководителя, ИБ и табеля" lead="Сотрудник видит её тоже, в разделе «Мои данные»." />
-        <ul className="grid border-t border-border md:grid-cols-3">
-          {PROBLEMS.map((c, i) => (
-            <li key={c.t} className={cn("reveal flex flex-col border-b border-border py-7 md:border-b-0 md:py-8", i > 0 && "md:border-l md:pl-8", i < 2 && "md:pr-8")}>
-              <h3 className="text-[22px] leading-tight font-medium tracking-[-0.02em] text-balance">{c.t}</h3>
-              <p className="mt-3 text-[16px] leading-relaxed text-muted-foreground">{c.d}</p>
-            </li>
-          ))}
-        </ul>
+        <div className="reveal mb-10 max-w-[40rem] md:mb-14">
+          <h2 className="h-sec mt-3 text-balance">Одна запись — для руководителя, ИБ и табеля</h2>
+          <p className="mt-5 text-[18px] leading-relaxed text-muted-foreground">
+            Сотрудник видит её тоже, в «Мои данные». День собирается на компьютере и лежит на вашем сервере.
+          </p>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-12 sm:grid-rows-2">
+          <article className="reveal stage flex flex-col justify-between p-7 sm:col-span-7 sm:row-span-2 sm:p-8">
+            <div>
+              <p className="text-[14px] font-medium text-[var(--primary-ink)]">Руководитель</p>
+              <h3 className="mt-3 max-w-[18ch] text-[clamp(26px,2.8vw,36px)] leading-[1.1] font-medium tracking-[-0.03em]">
+                День без расспросов
+              </h3>
+              <p className="mt-4 max-w-[42ch] text-[16px] leading-relaxed text-muted-foreground">
+                Лента дня: активное время, программы и паузы. Ту же запись открывает сотрудник.
+              </p>
+            </div>
+            <div className="mt-8 overflow-hidden rounded-[12px] border border-border bg-window shadow-[var(--shadow-window)]">
+              <Screen id="manager-feed" className="!max-w-none">
+                <span />
+              </Screen>
+            </div>
+          </article>
+
+          <article className="reveal rounded-[16px] border border-border bg-card p-7 sm:col-span-5">
+            <p className="text-[14px] font-medium text-[var(--primary-ink)]">ИБ</p>
+            <h3 className="mt-2 text-[22px] leading-tight font-medium tracking-[-0.02em]">Инцидент по фактам</h3>
+            <p className="mt-3 text-[16px] leading-relaxed text-muted-foreground">
+              Специалист ИБ видит все отделы: USB, запуски программ и снимки со временем. Кто смотрел данные — в журнале аудита.
+            </p>
+          </article>
+
+          <article className="reveal rounded-[16px] border border-border bg-card p-7 sm:col-span-5">
+            <p className="text-[14px] font-medium text-[var(--primary-ink)]">Табель</p>
+            <h3 className="mt-2 text-[22px] leading-tight font-medium tracking-[-0.02em]">Часы без споров</h3>
+            <p className="mt-3 text-[16px] leading-relaxed text-muted-foreground">
+              Начало, конец и активное время по дням. Выгрузка в Excel, причину сотрудник потом видит у себя.
+            </p>
+          </article>
+        </div>
       </div>
     </section>
   )
 }
 
-/* 3. Что делает «Ясность» */
-const CAPS = [
-  { icon: Monitor, t: "Собирает данные на рабочем ПК", d: "Агент делает снимки экрана с интервалом из настроек отдела, считает время в программах и простои, записывает запуски программ и подключения USB. Окна мессенджеров из списка размываются на ПК до сохранения снимка." },
-  { icon: LayoutDashboard, t: "Раскладывает компьютеры по отделам", d: "Каждому отделу можно задать свои настройки учёта: интервал снимков, срок хранения, перерывы. Руководитель видит ленту дня и табель только своих подчинённых, специалист ИБ — события USB и архив снимков." },
-  { icon: UserRound, t: "Показывает сотруднику, что о нём собрано", d: "Значок в трее открывает окно «Что обо мне собирается»: перечень данных и сегодняшние снимки в том виде, в каком они ушли на сервер. Выгрузку своих данных сотрудник может запросить у владельца системы." },
+/* ─── 4. Первый день: горизонтальный процесс ─── */
+
+const DAY_ONE = [
+  { icon: Monitor, t: "Картина дня сама", d: "Снимки по настройкам отдела, из них день: активность, программы, паузы." },
+  { icon: LayoutDashboard, t: "Парк на одном экране", d: "Плитки компьютеров и статус агента. Руководитель видит свой отдел и вложенные." },
+  { icon: UserRound, t: "Сотрудник в курсе", d: "Значок в области уведомлений открывает окно «Ясность», а из него страницу «Что обо мне собирается»." },
 ]
 
-export function Solution() {
+export function DayOne() {
   return (
-    <section id="solution" className="border-t border-border py-20 md:py-28">
+    <section id="solution" className="border-t border-border bg-[var(--primary-soft)] py-20 md:py-28">
       <div className="wrap">
-        <Head title="Что делает «Ясность»" lead="Агент работает на ПК сотрудника, сервер стоит в вашей сети, данные смотрят в веб-консоли." />
-        <ol className="grid gap-4 md:grid-cols-3">
-          {CAPS.map((c) => (
-            <li key={c.t} className="reveal press rounded-[16px] border border-[var(--soft-line)] bg-[var(--primary-soft)] p-7">
-              <span className="tile"><c.icon className="size-[22px]" strokeWidth={1.8} aria-hidden="true" /></span>
-              <h3 className="mt-6 text-[22px] leading-tight font-medium tracking-[-0.02em]">{c.t}</h3>
+        <div className="reveal mb-12 max-w-[40rem] md:mb-16">
+          <h2 className="h-sec mt-3 text-balance">Подключили отдел — разделы уже работают</h2>
+          <p className="mt-5 text-[18px] leading-relaxed text-muted-foreground">
+            День, компьютеры, настройки учёта и выгрузки работают сразу, без настройки с нуля.
+          </p>
+        </div>
+        <ol className="reveal relative grid gap-10 sm:grid-cols-3 sm:gap-6">
+          <span
+            className="pointer-events-none absolute top-7 right-[16%] left-[16%] hidden h-px bg-[var(--soft-line)] sm:block"
+            aria-hidden="true"
+          />
+          {DAY_ONE.map((c, i) => (
+            <li key={c.t} className="relative">
+              <span className="relative z-[1] inline-flex size-14 items-center justify-center rounded-full border border-[var(--soft-line)] bg-background text-[var(--primary-ink)] shadow-sm">
+                <c.icon className="size-6" strokeWidth={1.7} aria-hidden="true" />
+              </span>
+              <p className="mt-5 text-[13px] font-semibold tabular-nums text-muted-foreground">{String(i + 1).padStart(2, "0")}</p>
+              <h3 className="mt-1 text-[22px] leading-tight font-medium tracking-[-0.02em]">{c.t}</h3>
               <p className="mt-3 text-[16px] leading-relaxed text-muted-foreground">{c.d}</p>
             </li>
           ))}
@@ -123,72 +195,61 @@ export function Solution() {
   )
 }
 
-/* 3а. Первый день: что вы получаете */
-const SIMPLE: { t: string; d: string }[] = [
-  { t: "Картина дня собирается сама", d: "Снимки раз в 10 минут, из них считается день." },
-  { t: "Весь парк на одном экране", d: "Плитки компьютеров с последним снимком." },
-  { t: "Проверка без ожидания таймера", d: "Живой просмотр. Сотрудник видит уведомление." },
-  { t: "Разбор без уборки диска", d: "Снимки до 90 дней, не больше 3 ГБ на компьютер." },
-]
+/* ─── 5. Панель / кастомизация ─── */
 
-export function Simple() {
-  return (
-    <section id="simple" className="border-t border-border py-20 md:py-28">
-      <div className="wrap">
-        <Head title="Что вы получаете в первый день" lead="Подключили отдел — и четыре раздела уже работают." />
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-start lg:gap-14">
-          <ol className="grid gap-x-8 gap-y-9 sm:grid-cols-2">
-            {SIMPLE.map((s) => (
-              <li key={s.t} className="reveal flex flex-col border-t border-border pt-5">
-                <h3 className="text-[22px] leading-tight font-medium tracking-[-0.02em] text-balance">{s.t}</h3>
-                <p className="mt-3 text-[16px] leading-relaxed text-muted-foreground">{s.d}</p>
-              </li>
-            ))}
-          </ol>
-          <figure className="reveal rounded-[16px] border border-border bg-card p-6" aria-label="Уведомление сотруднику">
-            <div className="rounded-[12px] border border-[var(--soft-line)] bg-[var(--primary-soft)] p-4">
-              <div className="flex items-center gap-3">
-                <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"><Monitor className="size-[18px]" aria-hidden="true" /></span>
-                <div>
-                  <p className="text-[16px] font-medium">Ваш экран сейчас смотрят</p>
-                  <p className="text-[14px] text-muted-foreground">Отключить это нельзя.</p>
-                </div>
-              </div>
-            </div>
-          </figure>
-        </div>
-        <DocLink href={doc("install-client.html")} className="reveal mt-10">Как подключить первый отдел</DocLink>
-      </div>
-    </section>
-  )
-}
-
-/* 4. Панель такой, какая она сейчас: снимки реальной консоли на тестовом сервере */
 const PANEL: [ScreenId, string, string][] = [
-  ["panel-departments", "Отделы", "Дерево отделов, руководитель, компьютеры и коды подключения в одном окне."],
-  ["panel-now", "Сейчас", "Плитки компьютеров с последним снимком. Компьютер без сотрудника подписан «Без сотрудника», рядом кнопка «Привязать»."],
-  ["panel-install", "Установка", "Установщики для компьютеров по отделам и проверка сервера: база, диск, часовой пояс, сертификат."],
+  ["panel-departments", "Отделы", "Дерево отделов, руководитель, компьютеры и кнопка «Установщик» в одном окне."],
+  ["panel-now", "Сейчас", "Плитки компьютеров с последним снимком. У компьютера без сотрудника кнопка «Привязать»."],
+  ["panel-install", "Установка", "Установщик для компьютеров выбранного отдела, политика по умолчанию и пакеты. Проверка сервера — в разделе «Диагностика»."],
   ["panel-login", "Вход", "Логин и пароль, при включённой двухфакторной проверке ещё код из приложения."],
 ]
 
 export function Product() {
   return (
-    <section id="product" className="py-20 md:py-28">
+    <section id="product" className="border-t border-border py-20 md:py-28">
       <div className="wrap">
-        <Head title="Панель управления" lead="Снимки сделаны на тестовом сервере. Сотрудники и отделы на них вымышлены." />
-        <div className="stage reveal grid gap-10 p-6 sm:p-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:p-12">
-          <div>
-            <p className="max-w-[16ch] text-[clamp(30px,3.2vw,44px)] leading-[1.08] font-medium tracking-[-0.03em]">Свои настройки для каждого отдела</p>
-            <p className="mt-4 max-w-[44ch] text-[16px] leading-relaxed text-muted-foreground">Черновик, версии и кнопка «Применить». Компьютеры отдела получают новую версию сами, прежнюю можно вернуть.</p>
+        <div className="reveal mb-10 flex flex-col gap-6 md:mb-14 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-[36rem]">
+            <h2 className="h-sec mt-3 text-balance">Свои настройки для каждого отдела</h2>
           </div>
-          <Screen id="panel-policies"><span /></Screen>
+          <p className="max-w-[40ch] text-[16px] leading-relaxed text-muted-foreground md:pb-1">
+            Черновик, версии и кнопка «Применить». Компьютеры отдела получают новую версию сами, прежнюю можно вернуть. Снимки сделаны на тестовом сервере, люди на них вымышлены.
+          </p>
         </div>
-        <ul className="mt-6 grid gap-6 sm:grid-cols-2">
+
+        <div className="reveal overflow-hidden rounded-[20px] border border-border bg-card">
+          <div className="grid sm:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]">
+            <div className="flex flex-col justify-center border-b border-border p-7 sm:border-r sm:border-b-0 sm:p-8">
+              <h3 className="text-[clamp(24px,2.4vw,32px)] leading-tight font-medium tracking-[-0.03em]">
+                Настройки учёта для каждого отдела
+              </h3>
+              <ul className="mt-6 space-y-3 text-[16px] leading-relaxed text-muted-foreground">
+                {["Интервал снимков и срок хранения", "Перерывы и уведомления", "Черновик, версии и откат"].map((t) => (
+                  <li key={t} className="flex items-start gap-2.5">
+                    <Check className="mt-1 size-4 shrink-0 text-[var(--primary-ink)]" aria-hidden="true" />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="bg-[var(--primary-soft)] p-4 sm:p-6">
+              <Screen id="panel-policies" className="!max-w-none">
+                <span />
+              </Screen>
+            </div>
+          </div>
+        </div>
+
+        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {PANEL.map(([id, t, d]) => (
-            <li key={id} className="reveal">
-              <Screen id={id}><span /></Screen>
-              <p className="mt-3 text-[17px] font-medium">{t}</p>
-              <p className="mt-1 text-[15px] leading-relaxed text-muted-foreground">{d}</p>
+            <li key={id} className="reveal group">
+              <div className="overflow-hidden rounded-[14px] border border-border bg-card transition-[border-color] duration-200 group-hover:border-[var(--soft-line)]">
+                <Screen id={id} className="!max-w-none">
+                  <span />
+                </Screen>
+              </div>
+              <p className="mt-3 text-[16px] font-medium">{t}</p>
+              <p className="mt-1 text-[14px] leading-relaxed text-muted-foreground">{d}</p>
             </li>
           ))}
         </ul>
@@ -197,33 +258,45 @@ export function Product() {
   )
 }
 
-/* 5. Цифры дня, без повтора USB и табеля из блока записи */
+/* ─── 6. Метрики: таблица-лист, не карточки ─── */
+
 const METRICS = [
-  ["Сколько реально работали", "Активное время, простой и паузы. Балла продуктивности нет."],
-  ["На что уходит время", "Программы и сайты: рабочее, нейтральное, не по работе и не размечено."],
-  ["Что было на экране", "Мессенджеры размываются на компьютере до отправки."],
+  ["Сколько работали", "Активное время, простой и паузы. Балла продуктивности нет."],
+  ["Куда уходит время", "Программы и сайты: рабочее, нейтральное, не по работе и не размечено."],
+  ["Границы дня", "Первый и последний ввод → табель: начало, конец, активность."],
+  ["Снимки", "Интервал и срок задаются для каждого отдела. Мессенджеры размываются на компьютере, до отправки."],
+  ["Устройства", "USB и запуски программ — когда файл мог оказаться снаружи."],
+  ["Выгрузка", "Табель в Excel. События и копия аудита — в SIEM."],
 ]
 
 export function Data() {
   return (
-    <section id="data" className="border-t border-border bg-card py-20 md:py-28">
-      <div className="wrap">
-        <Head title="Цифры можно сверить" lead="Время показано как есть, единого балла по людям нет." />
-        <ul className="grid gap-4 md:grid-cols-3">
+    <section id="data" className="border-t border-border py-20 md:py-28">
+      <div className="wrap grid gap-12 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] sm:gap-12">
+        <div className="reveal sm:sticky sm:top-28 sm:self-start">
+          <h2 className="h-sec mt-3 text-balance">Цифры можно сверить</h2>
+          <p className="mt-5 max-w-[36ch] text-[18px] leading-relaxed text-muted-foreground">
+            Время показано как есть, единого балла по людям нет. Можно сравнить сотрудника с ним самим в прошлом и отдел с отделом.
+          </p>
+          <DocLink href={doc("data-flow.html")} className="mt-8">
+            Как считается день
+          </DocLink>
+        </div>
+        <dl className="reveal divide-y divide-border border-y border-border">
           {METRICS.map(([t, d]) => (
-            <li key={t} className="reveal rounded-[16px] border border-border bg-background p-6">
-              <h3 className="text-[20px] leading-tight font-medium tracking-[-0.02em] text-balance">{t}</h3>
-              <p className="mt-3 text-[16px] leading-relaxed text-muted-foreground">{d}</p>
-            </li>
+            <div key={t} className="grid gap-2 py-6 sm:grid-cols-[minmax(0,0.4fr)_minmax(0,0.6fr)] sm:gap-8">
+              <dt className="text-[18px] font-medium tracking-[-0.01em]">{t}</dt>
+              <dd className="text-[16px] leading-relaxed text-muted-foreground">{d}</dd>
+            </div>
           ))}
-        </ul>
-        <DocLink href={doc("data-flow.html")} className="reveal mt-8">Как считается день</DocLink>
+        </dl>
       </div>
     </section>
   )
 }
 
-/* 6. Безопасно и честно */
+/* ─── 7. Безопасность: агент + контур ─── */
+
 const NEVER = [
   "нажатия клавиш и вводимый текст, включая пароли",
   "буфер обмена",
@@ -232,108 +305,127 @@ const NEVER = [
   "файлы с диска и геолокацию",
 ]
 
-function useTilt<T extends HTMLElement>() {
-  const ref = useRef<T>(null)
-  useEffect(() => {
-    const el = ref.current
-    if (!el || !matchMedia("(hover: hover) and (pointer: fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return
-    const move = (e: PointerEvent) => {
-      const r = el.getBoundingClientRect()
-      const x = (e.clientX - r.left) / r.width - 0.5
-      const y = (e.clientY - r.top) / r.height - 0.5
-      el.style.setProperty("--ry", `${(x * 5).toFixed(2)}deg`)
-      el.style.setProperty("--rx", `${(-y * 5).toFixed(2)}deg`)
-    }
-    const leave = () => { el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg") }
-    el.addEventListener("pointermove", move)
-    el.addEventListener("pointerleave", leave)
-    return () => { el.removeEventListener("pointermove", move); el.removeEventListener("pointerleave", leave) }
-  }, [])
-  return ref
-}
-
-function SafeCard({ icon: Icon, title, children }: { icon: typeof Server; title: string; children: ReactNode }) {
-  const ref = useTilt<HTMLDivElement>()
-  return (
-    <div className="reveal">
-      <div ref={ref} className="tilt-card h-full rounded-[16px] border border-border bg-card p-7">
-        <span className="tile"><Icon className="size-[22px]" strokeWidth={1.8} aria-hidden="true" /></span>
-        <h3 className="mt-5 text-[22px] font-medium tracking-[-0.02em]">{title}</h3>
-        {children}
-      </div>
-    </div>
-  )
-}
+const TRUST = [
+  {
+    icon: UserRound,
+    t: "Сотрудник знает",
+    d: "Ознакомление фиксирует HR: кто, какой документ, какая версия, каким способом. Значок в области уведомлений политикой не скрыть. Скрытого режима нет, и антивирус агент не обходит.",
+  },
+  {
+    icon: ShieldCheck,
+    t: "Каждый просмотр записан",
+    d: "Журнал аудита пишется только на добавление, каждая запись хранит хэш предыдущей. Копия уходит в SIEM, где у администраторов «Ясности» нет прав на запись.",
+  },
+]
 
 export function Safety() {
   return (
-    <section id="open" className="border-t border-border py-20 md:py-28">
+    <section id="open" className="border-t border-border bg-card py-20 md:py-28">
       <div className="wrap">
-        <Head title="Что закрыто в системе и что остаётся на стороне организации"
-          lead="Часть ограничений заложена в код, и политика их не отключает. Остальное закрывает организация." />
-        <div className="grid gap-4 md:grid-cols-2">
-          <SafeCard icon={UserRound} title="Сотрудник знает о мониторинге">
-            <p className="mt-3 text-[16px] leading-relaxed text-muted-foreground">
-              Ознакомление фиксирует HR: кто, какой документ, какая версия, каким способом. Сотрудник видит значок и окно «Что обо мне собирается». Значок в трее политикой не скрыть. Скрытого режима нет, и антивирус агент не обходит.
+        <div className="reveal mb-12 max-w-[40rem] md:mb-16">
+          <h2 className="h-sec mt-3 text-balance">Данные остаются в вашей сети</h2>
+          <p className="mt-5 text-[18px] leading-relaxed text-muted-foreground">
+            Часть ограничений заложена в код, и политика их не отключает. Остальное закрывает организация.
+          </p>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="reveal rounded-[20px] border border-border bg-background p-7">
+            <div className="flex items-center gap-3">
+              <span className="tile">
+                <Monitor className="size-[22px]" strokeWidth={1.8} aria-hidden="true" />
+              </span>
+              <h3 className="text-[22px] font-medium tracking-[-0.02em]">Что делает агент</h3>
+            </div>
+            <p className="mt-5 text-[16px] leading-relaxed text-muted-foreground">
+              Снимки по интервалу из настроек отдела, учёт времени в окнах, запуски программ и подключения USB. Окна из списка мессенджеров размываются на компьютере до сохранения снимка.
             </p>
-          </SafeCard>
-          <SafeCard icon={Server} title="Данные остаются в вашей сети">
-            <p className="mt-3 text-[16px] leading-relaxed text-muted-foreground">
-              Сервер, база и снимки стоят в контуре компании, облачной версии нет. Снимки можно вынести в S3-хранилище, которое вы настроите сами. Наружу система обращается только к вашим Active Directory и SIEM. Соединение открывает агент: сервер сам к компьютеру не подключается.
+            <p className="mt-4 border-t border-border pt-4 text-[16px] leading-relaxed">
+              Администратор может удалённо перезагрузить, выключить или перевести в сон компьютер, заблокировать экран и открыть проводник.{" "}
+              <span className="text-muted-foreground">Другие программы и произвольные команды — нельзя.</span>
             </p>
-          </SafeCard>
-          <SafeCard icon={Ban} title="Чего агент не собирает">
-            <ul className="mt-3 flex flex-col gap-2 text-[16px]">
+          </div>
+
+          <div className="reveal rounded-[20px] border border-border bg-background p-7">
+            <div className="flex items-center gap-3">
+              <span className="tile">
+                <Ban className="size-[22px]" strokeWidth={1.8} aria-hidden="true" />
+              </span>
+              <h3 className="text-[22px] font-medium tracking-[-0.02em]">Чего нет в агенте</h3>
+            </div>
+            <ul className="mt-5 space-y-3">
               {NEVER.map((n) => (
-                <li key={n} className="flex items-start gap-2.5"><Ban className="mt-1 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />{n}</li>
+                <li key={n} className="flex items-start gap-3 text-[16px] leading-snug">
+                  <Ban className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                  {n}
+                </li>
               ))}
             </ul>
-            <p className="mt-3 text-[15px] text-muted-foreground">Этого нет в коде агента, политикой не включить.</p>
-          </SafeCard>
-          <SafeCard icon={ShieldCheck} title="Каждый просмотр записан">
-            <p className="mt-3 text-[16px] leading-relaxed text-muted-foreground">
-              Журнал аудита пишется только на добавление, каждая запись хранит хэш предыдущей. Копия уходит в SIEM, где у администраторов «Ясности» нет прав на запись.
-            </p>
-          </SafeCard>
+            <p className="mt-5 text-[14px] text-muted-foreground">Этого нет в коде агента, политикой не включить.</p>
+          </div>
         </div>
-        <div className="reveal mt-4 rounded-[16px] border border-border bg-card p-7">
-          <h3 className="text-[22px] font-medium tracking-[-0.02em]">Что остаётся на вашей стороне</h3>
-          <ul className="mt-4 grid gap-3 text-[16px] leading-relaxed md:grid-cols-3">
+
+        <div className="reveal mt-4 grid gap-4 sm:grid-cols-2">
+          {TRUST.map(({ icon: Icon, t, d }) => (
+            <div key={t} className="flex gap-4 rounded-[16px] border border-border bg-background p-6">
+              <Icon className="mt-0.5 size-5 shrink-0 text-[var(--primary-ink)]" strokeWidth={1.8} aria-hidden="true" />
+              <div>
+                <h3 className="text-[18px] font-medium">{t}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{d}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="reveal mt-4 overflow-hidden rounded-[20px] border border-border bg-background p-5 sm:p-8">
+          <ValueDiagram />
+        </div>
+
+        <aside className="reveal mt-4 rounded-[16px] border border-dashed border-border bg-[var(--primary-soft)]/60 px-7 py-6">
+          <h3 className="text-[17px] font-medium">Что остаётся на вашей стороне</h3>
+          <ul className="mt-3 grid gap-2 text-[15px] leading-relaxed text-muted-foreground sm:grid-cols-3">
             <li>Консоль по умолчанию открывается по HTTP. HTTPS ставит организация: обратный прокси или VPN.</li>
             <li>Снимки и резервные копии на диске не шифруются. Права на каталог и шифрование диска — за вами.</li>
             <li>Счётчик неудачных входов хранится в памяти сервера и обнуляется при его перезапуске.</li>
           </ul>
-          <DocLink href={doc("security.html")} className="mt-5">Как защищена система</DocLink>
-        </div>
-        <p className="reveal mt-8 max-w-[72ch] text-[16px] leading-relaxed">
-          Администратор может удалённо перезагрузить, выключить или перевести в сон компьютер, заблокировать экран и открыть проводник. Запускать другие программы и произвольные команды нельзя.
-        </p>
-        <div className="reveal mt-4 rounded-[16px] border border-border p-5 sm:p-8">
-          <ValueDiagram />
-        </div>
-        <p className="reveal mt-8 max-w-[90ch] text-[16px] leading-relaxed text-muted-foreground">
-          Для законного мониторинга нужны положение о мониторинге, ознакомление под подпись, цели и сроки хранения. В «Ясности» для этого есть реестр целей, удаление данных по сроку и выгрузка данных сотрудника по ст.&nbsp;14 152-ФЗ. Это не юридическая консультация: порядок внедрения согласуйте со своим юристом.
+          <DocLink href={doc("security.html")} className="mt-4">Как защищена система</DocLink>
+        </aside>
+        <p className="reveal mt-6 max-w-[90ch] text-[16px] leading-relaxed text-muted-foreground">
+          Для законного мониторинга нужны положение о мониторинге, ознакомление под подпись, цели и сроки хранения. Это не юридическая консультация: порядок внедрения согласуйте со своим юристом.
         </p>
       </div>
     </section>
   )
 }
 
-/* 7. Как внедрить */
+/* ─── 8. Внедрение: вертикальный таймлайн ─── */
+
 const STEPS = [
-  { v: "Поставьте сервер", d: "На Windows это один файл yasnost-server-setup.exe. На Linux — пакет .deb или архив с install.sh. База PostgreSQL встроена, можно указать свою. Установщик показывает лицензионное соглашение.",
-    ui: <code className="block rounded-[10px] border border-border bg-muted px-4 py-3 text-[13px]">sudo ./install.sh --accept-license</code> },
-  { v: "Заведите отделы", d: "Войдите в панель владельцем, создайте отделы и выберите настройки учёта. Отделы и руководителей можно подтянуть из Active Directory.",
-    ui: <div className="rounded-[10px] border border-border bg-muted p-3 text-[13px]"><div>Бухгалтерия</div><div>Отдел продаж</div><div className="pl-4 text-muted-foreground">Розница</div></div> },
-  { v: "Выпустите код подключения", d: "В отделе нажмите «Создать код». Панель покажет команду для установки на компьютер. У кода есть срок и лимит компьютеров, отозвать его можно в любой момент.",
-    ui: <div className="rounded-[10px] border border-border bg-muted p-3 text-[13px]">Код создан<span className="block text-muted-foreground">Бухгалтерия, 1 компьютер</span></div> },
-  { v: "Поставьте клиент", d: "Установщик клиента открывает окно, куда вставляют код. Для массовой раскатки есть MSI с ключом /quiet, на Linux — .deb и .rpm. Пакеты выдаёт раздел «Установка» вашей панели. Windows может предупредить, что издатель неизвестен: установщик пока без цифровой подписи. Нажмите «Подробнее», затем «Выполнить в любом случае».",
-    ui: <div className="rounded-[10px] border border-border bg-muted p-3 text-[13px]">Установка программ<span className="block text-muted-foreground">Пакет для Windows, x64</span></div> },
+  {
+    v: "Поставьте сервер",
+    d: "На Windows это один файл установщика сервера. На Linux — пакет .deb или архив с install.sh. База PostgreSQL встроена, можно указать свою.",
+    tip: "sudo ./install.sh --accept-license",
+  },
+  {
+    v: "Заведите отделы",
+    d: "Войдите в панель владельцем, создайте отделы и выберите настройки учёта. Отделы и руководителей можно подтянуть из Active Directory.",
+    tip: "Бухгалтерия · Продажи · …",
+  },
+  {
+    v: "Скачайте установщик отдела",
+    d: "В «Установке» выберите отдел и нажмите «Скачать». Файл уже привязан к отделу, отдельный код вводить не нужно.",
+    tip: "Скачать · Бухгалтерия",
+  },
+  {
+    v: "Поставьте на компьютеры",
+    d: "Установщик клиента открывает окно с соглашением, адрес сервера и отдел уже внутри. Для массовой раскатки есть MSI, на Linux — .deb и .rpm. Windows может предупредить, что издатель неизвестен: установщик пока без цифровой подписи. Нажмите «Подробнее», затем «Выполнить в любом случае».",
+    tip: "Компьютер появится в «Компьютерах»",
+  },
 ]
 
 function useScrollProgress<T extends HTMLElement>() {
   const ref = useRef<T>(null)
-  const reduced = typeof window !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches
   const [p, setP] = useState(reduced ? 1 : 0)
   useEffect(() => {
     if (reduced) return
@@ -346,11 +438,17 @@ function useScrollProgress<T extends HTMLElement>() {
       const v = (innerHeight * 0.8 - r.top) / (r.height + innerHeight * 0.25)
       setP(Math.max(0, Math.min(1, v)))
     }
-    const on = () => { if (!raf) raf = requestAnimationFrame(calc) }
+    const on = () => {
+      if (!raf) raf = requestAnimationFrame(calc)
+    }
     on()
     addEventListener("scroll", on, { passive: true })
     addEventListener("resize", on)
-    return () => { removeEventListener("scroll", on); removeEventListener("resize", on); cancelAnimationFrame(raf) }
+    return () => {
+      removeEventListener("scroll", on)
+      removeEventListener("resize", on)
+      cancelAnimationFrame(raf)
+    }
   }, [reduced])
   return [ref, p] as const
 }
@@ -358,35 +456,54 @@ function useScrollProgress<T extends HTMLElement>() {
 export function Rollout() {
   const [ref, p] = useScrollProgress<HTMLOListElement>()
   return (
-    <section id="deploy" className="border-t border-border bg-card py-20 md:py-28">
-      <div className="wrap">
-        <Head title="Как внедрить" lead="Сервер ставится один раз, компьютеры подключаются кодом отдела. Подходить к каждому компьютеру с флешкой не нужно." />
-        <ol ref={ref} className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+    <section id="deploy" className="border-t border-border py-20 md:py-28">
+      <div className="wrap grid gap-12 sm:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] sm:gap-12">
+        <div className="reveal sm:sticky sm:top-28 sm:self-start">
+          <h2 className="h-sec mt-3 text-balance">Сервер один раз. Дальше — установщик отдела</h2>
+          <p className="mt-5 max-w-[36ch] text-[18px] leading-relaxed text-muted-foreground">
+            Сервер ставится один раз, компьютеры подключаются установщиком отдела. Подходить к каждому компьютеру с флешкой не нужно.
+          </p>
+          <DocLink href={doc("install.html")} className="mt-8">
+            Установка по шагам
+          </DocLink>
+        </div>
+
+        <ol ref={ref} className="relative space-y-0">
+          <span
+            className="absolute top-4 bottom-4 left-[15px] w-px bg-border md:left-[19px]"
+            aria-hidden="true"
+          />
           {STEPS.map((s, k) => {
             const f = Math.max(0, Math.min(1, p * STEPS.length - k))
             return (
-            <li key={s.v} className="reveal relative flex flex-col overflow-hidden rounded-[16px] border border-border bg-background p-6">
-              <span className="absolute inset-x-0 top-0 h-[3px] bg-[var(--soft-line)]" aria-hidden="true">
-                <span className="block h-full origin-left bg-primary" style={{ transform: `scaleX(${f})` }} />
-              </span>
-              <span className={cn("inline-flex size-8 items-center justify-center rounded-full text-[15px] font-semibold tabular-nums transition-[background-color,color,transform] duration-300 ease-[cubic-bezier(.34,1.56,.64,1)]",
-                f >= 0.98 ? "scale-105 bg-primary text-primary-foreground" : "bg-[var(--primary-soft)] text-[var(--primary-ink)]")}>{k + 1}</span>
-              <h3 className="mt-4 text-[21px] leading-tight font-medium tracking-[-0.02em]">{s.v}</h3>
-              <p className="mt-3 text-[16px] leading-relaxed text-muted-foreground">{s.d}</p>
-              {s.ui && <div className="mt-auto pt-6" aria-hidden="true">{s.ui}</div>}
-            </li>
+              <li key={s.v} className="reveal relative grid grid-cols-[32px_1fr] gap-5 py-6 md:grid-cols-[40px_1fr] md:gap-7">
+                <span
+                  className={cn(
+                    "relative z-[1] mt-0.5 inline-flex size-8 items-center justify-center rounded-full text-[13px] font-semibold tabular-nums transition-[background-color,color,box-shadow] duration-300 md:size-10 md:text-[15px]",
+                    f >= 0.98
+                      ? "bg-primary text-primary-foreground shadow-[0_0_0_4px_var(--primary-soft)]"
+                      : "border border-border bg-background text-muted-foreground",
+                  )}
+                >
+                  {k + 1}
+                </span>
+                <div>
+                  <h3 className="text-[21px] leading-tight font-medium tracking-[-0.02em]">{s.v}</h3>
+                  <p className="mt-2 text-[16px] leading-relaxed text-muted-foreground">{s.d}</p>
+                  <code className="mt-4 inline-block rounded-md border border-border bg-muted px-3 py-2 text-[13px]">{s.tip}</code>
+                </div>
+              </li>
             )
           })}
         </ol>
-        <div className="reveal mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
-          <p className="max-w-[80ch] text-[15px] leading-relaxed text-muted-foreground">
-            Требования к серверу и сети описаны в документации.
-            {" "}Установщики сервера и клиента показывают{" "}
-            <a href={asset("license.html")} className="text-foreground underline underline-offset-4 hover:text-[var(--primary-ink)]">лицензионное соглашение</a>
-            {" "}и ставят программу только после отметки «Принимаю».
-          </p>
-          <DocLink href={doc("install.html")}>Установка по шагам</DocLink>
-        </div>
+
+        <p className="reveal text-[14px] leading-relaxed text-muted-foreground sm:col-span-2">
+          Установщики сервера и клиента показывают{" "}
+          <a href={asset("license.html")} className="text-foreground underline underline-offset-4 hover:text-[var(--primary-ink)]">
+            лицензионное соглашение
+          </a>{" "}
+          и ставят программу только после отметки «Принимаю».
+        </p>
       </div>
     </section>
   )

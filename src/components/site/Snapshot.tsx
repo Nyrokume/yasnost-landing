@@ -40,7 +40,7 @@ export function Snapshot({ className, compact = false, tiny = false }: { classNa
         </div>
         {!compact && !tiny && (
           <div className="absolute inset-x-1.5 bottom-1.5 rounded bg-foreground/85 px-1.5 py-1 text-[9px] leading-tight text-background">
-            Размыто на ПК
+            Размыто на компьютере
           </div>
         )}
       </div>

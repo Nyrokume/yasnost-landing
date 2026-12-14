@@ -39,7 +39,7 @@ export function Footer({ home = "" }: { home?: string }) {
           <div className="max-w-sm">
             <Logo />
             <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
-              Открытый мониторинг рабочих ПК. Сервер, база и снимки остаются в контуре вашей компании.
+              Открытый учёт рабочего времени. Сервер, база и снимки остаются в контуре вашей компании.
             </p>
           </div>
           <Col title={home ? "На главной" : "На странице"} links={NAV.map((n) => ({ ...n, href: home + n.href }))} />

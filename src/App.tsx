@@ -1,10 +1,9 @@
 import { useEffect } from "react"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { Header } from "@/components/site/Header"
-import { Hero, Problem, Solution, Simple, Product, Data, Safety, Rollout } from "@/components/site/Page"
+import { Hero, Audience, Advantages, DayOne, Product, Data, Safety, Rollout } from "@/components/site/Page"
 import { DiagramDefs } from "@/components/site/Diagram"
-import { Faq } from "@/components/site/Faq"
-import { FinalCta } from "@/components/site/FinalCta"
+import { DocsFaq } from "@/components/site/Faq"
 import { Footer } from "@/components/site/Footer"
 import { useReveal } from "@/hooks/use-reveal"
 import { usePointerFx } from "@/hooks/use-pointer-fx"
@@ -25,15 +24,14 @@ export default function App() {
       <Header />
       <main id="main">
         <Hero />
-        <Problem />
-        <Solution />
-        <Simple />
+        <Audience />
+        <Advantages />
+        <DayOne />
         <Product />
         <Data />
         <Safety />
         <Rollout />
-        <Faq />
-        <FinalCta />
+        <DocsFaq />
       </main>
       <Footer />
     </TooltipProvider>
