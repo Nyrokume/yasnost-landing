@@ -1,7 +1,7 @@
 import { useEffect } from "react"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { Header } from "@/components/site/Header"
-import { Hero, Audience, Advantages, DayOne, Product, Data, Safety, Rollout } from "@/components/site/Page"
+import { Hero, Audience, Advantages, Product, Data, Safety, Rollout } from "@/components/site/Page"
 import { DiagramDefs } from "@/components/site/Diagram"
 import { DocsFaq } from "@/components/site/Faq"
 import { Footer } from "@/components/site/Footer"
@@ -26,7 +26,6 @@ export default function App() {
         <Hero />
         <Audience />
         <Advantages />
-        <DayOne />
         <Product />
         <Data />
         <Safety />

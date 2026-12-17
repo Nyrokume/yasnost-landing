@@ -46,7 +46,7 @@ export function Mk({ n, on, className, style, side = "left" }: { n: number; on: 
         {n}
       </button>
       {act && info && createPortal(
-        <div ref={setFloating} style={floatingStyles} data-mk-pop="" className="z-40" aria-hidden="true">
+        <div ref={setFloating} style={floatingStyles} data-mk-pop="" className="pointer-events-none z-40" aria-hidden="true">
           <div data-placement={placement} className="mk-pop w-[min(300px,calc(100vw-48px))] rounded-[12px] border border-border bg-popover p-3.5 text-left text-[13px] leading-relaxed text-popover-foreground shadow-[var(--shadow-window)]">
             <div className="text-[14px] font-semibold">{n}. {info.t}</div>
             <div className="mt-1 text-muted-foreground">{info.d}</div>

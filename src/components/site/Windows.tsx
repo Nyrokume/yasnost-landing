@@ -38,6 +38,7 @@ const REASON = "Проверка табеля за 26 ноября"
 
 export function HeroConsole({ marks = false }: { marks?: boolean }) {
   const reduced = typeof window !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches
+  const [run, setRun] = useState(reduced ? 1 : 0)
   const [phase, setPhase] = useState(reduced ? 4 : 0)
   const [typed, setTyped] = useState(reduced ? REASON.length : 0)
   const ref = useRef<HTMLDivElement>(null)
@@ -46,6 +47,7 @@ export function HeroConsole({ marks = false }: { marks?: boolean }) {
   const play = () => {
     timers.current.forEach(clearTimeout)
     timers.current = []
+    setRun((r) => r + 1)
     setPhase(0)
     setTyped(0)
     const at = (ms: number, fn: () => void) => timers.current.push(window.setTimeout(fn, ms))
@@ -122,9 +124,11 @@ export function HeroConsole({ marks = false }: { marks?: boolean }) {
           </div>
           <div className="px-4 pt-3 pb-3">
             <div className="flex h-6 overflow-hidden rounded-[5px] bg-muted" aria-hidden="true">
+              <div key={run} className={cn("flex h-full w-full", run > 0 && !reduced && "grow-x")}>
               {SEG.map(([a, b, c], i) => (
-                <span key={i} className={cn("h-full border-r-2 border-window last:border-r-0", c)} style={{ width: `${((b - a) / TOTAL) * 100}%` }} />
-              ))}
+                  <span key={i} className={cn("h-full border-r-2 border-window last:border-r-0", c)} style={{ width: `${((b - a) / TOTAL) * 100}%` }} />
+                ))}
+              </div>
             </div>
             <div className="relative mt-1.5 h-4 text-[11px] text-muted-foreground tabular-nums">
               {TICKS.map(([m, l], i) => (
@@ -136,11 +140,11 @@ export function HeroConsole({ marks = false }: { marks?: boolean }) {
           </div>
           </Zone>
           <div className="grid border-t border-border sm:grid-cols-[minmax(0,0.85fr)_minmax(0,1.25fr)]">
-            <Zone n={2} className="relative border-b border-border sm:border-r sm:border-b-0">
-            <Mk n={2} on={marks} side="right" className="absolute top-2 right-2 z-10" />
+            <Zone n={2} className="relative border-b border-border pb-9 sm:border-r sm:border-b-0">
+            <Mk n={2} on={marks} side="right" className="absolute right-2 bottom-2 z-10" />
             <ul>
               {ROWS.map((r, i) => (
-                <li key={r[0]} className={cn("grid grid-cols-[42px_1fr] gap-x-2 border-b border-border px-4 py-2.5 last:border-b-0", i === 1 && "bg-[var(--primary-soft)]", i > 2 && "hidden sm:grid")}>
+                <li key={`${run}-${r[0]}`} style={{ animationDelay: `${120 + i * 90}ms` }} className={cn("grid grid-cols-[42px_1fr] gap-x-2 border-b border-border px-4 py-2.5 last:border-b-0", run > 0 && !reduced && "row-in", i === 1 && "bg-[var(--primary-soft)]", i > 2 && "hidden sm:grid")}>
                   <span className="text-muted-foreground tabular-nums">{r[0]}</span>
                   <span className="min-w-0">
                     <span className="block truncate font-medium">{r[1]}</span>
@@ -152,7 +156,7 @@ export function HeroConsole({ marks = false }: { marks?: boolean }) {
             </Zone>
             <Zone n={3} className="p-3.5">
               <div className="relative">
-                <Mk n={3} on={marks} className="absolute -top-2 -left-2 z-10" />
+                <Mk n={3} on={marks} side="right" className="absolute -top-2 -right-2 z-10" />
                 <div className="snap-blur" style={{ ["--snap-blur" as string]: sharp ? "0px" : "12px" }}>
                   <Snapshot />
                 </div>

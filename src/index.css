@@ -94,9 +94,9 @@
   .link-grow:hover, .link-grow:focus-visible { text-decoration-color: currentColor; }
   .icon-ink svg { transition: stroke-width 300ms ease-out; }
   .icon-ink:hover svg, .icon-ink:focus-within svg { stroke-width: 2.25; }
-  .reveal { opacity: 0; transform: translateY(12px); transition: opacity 450ms cubic-bezier(.23,1,.32,1), transform 450ms cubic-bezier(.23,1,.32,1); }
+  .reveal { opacity: 0; transform: translateY(12px); transition: opacity 340ms cubic-bezier(.23,1,.32,1), transform 340ms cubic-bezier(.23,1,.32,1); }
   .reveal.is-in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
   /* наклон за курсором, ±3° */
   .tilt { transform: perspective(1400px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 500ms cubic-bezier(.22,1,.36,1); will-change: transform; }
   /* нажатие: карточка проседает на 2px */
@@ -134,4 +134,19 @@
   .h-sec { font-size: clamp(28px, 3.4vw, 46px); line-height: 1.1; letter-spacing: -.03em; font-weight: 550; }
   @media (prefers-reduced-motion: reduce) { .tilt, .tilt-card { transform: none; } .press:active, .press-spring:active, .mk:hover, .mk:active, .mk-on, .tilt-card:active { transform: none; } .role-pane { transform: none; } }
   .snap-blur { filter: blur(var(--snap-blur, 0px)); transition: filter 900ms cubic-bezier(.2,.7,.2,1); }
+}
+
+@layer components {
+  /* Главный момент: полоса дня и строки ленты появляются один раз */
+  .grow-x { transform-origin: left center; animation: grow-x 380ms cubic-bezier(.22,1,.36,1) both; }
+  @keyframes grow-x { from { transform: scaleX(0); } to { transform: none; } }
+  .row-in { animation: row-in 320ms cubic-bezier(.22,1,.36,1) both; }
+  @keyframes row-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .grow-x, .row-in { animation: none; } }
+}
+
+@layer components {
+  .pane-in { animation: pane-in 280ms cubic-bezier(.22,1,.36,1) both; }
+  @keyframes pane-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .pane-in { animation: none; } }
 }
