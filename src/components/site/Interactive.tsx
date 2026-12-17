@@ -58,9 +58,9 @@ export function TabList({
 /* ─── Главный момент: макет консоли оживает, на нём кликабельные точки 1–3 ─── */
 
 const HERO_MARKS: MarkInfo[] = [
-  { t: "Плёнка дня", d: "Активное время, простой и паузы по минутам" },
+  { t: "Полоса дня", d: "Активное время, простой и паузы по минутам" },
   { t: "Лента активности", d: "Окна, программы и простой по времени" },
-  { t: "Снимок экрана", d: "Открывается с причиной, просмотр записывается в журнал аудита" },
+  { t: "Снимок экрана", d: "Открывается только с указанием причины, просмотр записывается в журнал" },
 ]
 
 export function HeroStage() {
@@ -221,7 +221,7 @@ export function AgentTabs() {
   const idBase = useId()
   return (
     <div className="rounded-[20px] border border-border bg-background p-4 sm:p-6">
-      <TabList tabs={AGENT_TABS} value={cur} onChange={setCur} label="Агент" idBase={idBase} tone="soft" />
+      <TabList tabs={AGENT_TABS} value={cur} onChange={setCur} label="Клиент на компьютере" idBase={idBase} tone="soft" />
       <div className="mt-2 grid">
         <Pane on={cur === "does"} id={`${idBase}-pane-does`} labelledBy={`${idBase}-tab-does`}>
           <p className="max-w-[80ch] text-[16px] leading-relaxed text-muted-foreground">
