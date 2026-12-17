@@ -108,7 +108,7 @@ export function HeroConsole({ marks = false }: { marks?: boolean }) {
             )
           })}
           <span className="mt-4 px-2.5 text-[12px] text-muted-foreground">Отдел продаж</span>
-          {["Ковалёва И.", "Лапин Д.", "Мухина О.", "Сафин Р."].map((n, i) => (
+          {["Соколова И.", "Лапин Д.", "Мухина О.", "Сафин Р."].map((n, i) => (
             <span key={n} className={cn("flex h-8 items-center gap-2 rounded-md px-2.5", i === 0 ? "bg-[var(--primary-soft)] text-[var(--primary-ink)]" : "text-muted-foreground")}>
               <span className="flex size-5 items-center justify-center rounded-full bg-muted text-[10px] font-medium text-foreground">{n[0]}</span>
               {n}
@@ -118,7 +118,7 @@ export function HeroConsole({ marks = false }: { marks?: boolean }) {
         <div className="min-w-0">
           <Zone n={1}>
           <div className="flex items-baseline gap-3 px-4 pt-3.5">
-            <span className="shrink-0 text-[15px] font-medium whitespace-nowrap">Ковалёва Ирина</span>
+            <span className="shrink-0 text-[15px] font-medium whitespace-nowrap">Соколова Ирина</span>
             <span className="min-w-0 flex-1 truncate text-muted-foreground">WKS-1042, четверг, 26 ноября</span>
             <Mk n={1} on={marks} side="top" className="self-center" />
           </div>
