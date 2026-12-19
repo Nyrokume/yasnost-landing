@@ -130,7 +130,7 @@ type Role = { id: string; label: string; who: string; t: string; d: string[]; sc
 const ROLE_VIEWS: Role[] = [
   {
     id: "manager", label: "Руководитель", who: "Руководитель", t: "День без расспросов",
-    d: ["Лента дня: активное время, программы и паузы. Ту же запись открывает сотрудник.", "Плитки компьютеров и статус агента. Руководитель видит свой отдел и вложенные."],
+    d: ["Лента дня: активное время, программы и паузы. Ту же запись открывает сотрудник.", "Плитки компьютеров и статус клиента. Руководитель видит свой отдел и вложенные."],
     screen: "manager-feed",
   },
   {
@@ -193,7 +193,7 @@ export function RoleSwitcher() {
   )
 }
 
-/* ─── Что делает агент / чего нет в агенте ─── */
+/* ─── Что делает клиент / чего нет в клиенте ─── */
 
 const NEVER = [
   "нажатия клавиш и вводимый текст, включая пароли",
@@ -204,8 +204,8 @@ const NEVER = [
 ]
 
 const AGENT_TABS = [
-  { id: "does", label: "Что делает агент" },
-  { id: "never", label: "Чего нет в агенте" },
+  { id: "does", label: "Что делает клиент" },
+  { id: "never", label: "Чего нет в клиенте" },
 ]
 
 function Pane({ children, on, id, labelledBy }: { children: ReactNode; on: boolean; id: string; labelledBy: string }) {
@@ -241,7 +241,7 @@ export function AgentTabs() {
               </li>
             ))}
           </ul>
-          <p className="mt-5 text-[14px] text-muted-foreground">Этого нет в коде агента, политикой не включить.</p>
+          <p className="mt-5 text-[14px] text-muted-foreground">Этого нет в коде клиента, политикой не включить.</p>
         </Pane>
       </div>
     </div>

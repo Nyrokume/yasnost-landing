@@ -30,7 +30,7 @@ export function Hero() {
             {c.h1}
           </h1>
           <p className="mt-6 max-w-[36ch] text-[18px] leading-relaxed text-muted-foreground md:text-[19px]">
-            Сервер в вашей сети. Агент на рабочих компьютерах. День собирается сам: для табеля, руководителя и разбора инцидента.
+            Сервер в вашей сети. Клиент на рабочих компьютерах. День собирается сам: для табеля, руководителя и разбора инцидента.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
             <Button asChild size="lg" className="h-12 px-7 text-[16px]">
@@ -61,7 +61,7 @@ export function Hero() {
 
 const FACTS = [
   ["Контур", "Сервер только в вашей сети, облака нет"],
-  ["Платформы", "Сервер и агент для Windows и Linux"],
+  ["Платформы", "Сервер и клиент для Windows и Linux"],
   ["Связки", "Active Directory, SIEM, Excel"],
 ]
 
@@ -70,7 +70,7 @@ export function Audience() {
     <section id="audience" className="border-b border-border bg-card">
       <div className="wrap flex flex-col gap-6 py-8 md:flex-row md:items-center md:justify-between md:gap-12 md:py-10">
         <p className="reveal shrink-0 text-[15px] leading-relaxed text-muted-foreground md:max-w-[26ch]">
-          Компании, где сотрудники работают за Windows. Агент для Linux тоже есть.
+          Компании, где сотрудники работают за Windows. Клиент для Linux тоже есть.
         </p>
       <dl className="reveal grid flex-1 gap-6 sm:grid-cols-3 sm:gap-8">
         {FACTS.map(([t, d]) => (
@@ -214,14 +214,14 @@ export function Data() {
   )
 }
 
-/* ─── 7. Безопасность: агент + контур ─── */
+/* ─── 7. Безопасность: клиент + контур ─── */
 
 
 const TRUST = [
   {
     icon: UserRound,
     t: "Сотрудник знает",
-    d: "Ознакомление фиксирует HR: кто, какой документ, какая версия, каким способом. Значок в области уведомлений политикой не скрыть. Скрытого режима нет, и антивирус агент не обходит.",
+    d: "Ознакомление фиксирует HR: кто, какой документ, какая версия, каким способом. Значок в области уведомлений политикой не скрыть. Скрытого режима нет, и клиент не обходит антивирус.",
   },
   {
     icon: ShieldCheck,
