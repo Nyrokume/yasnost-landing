@@ -3,6 +3,9 @@ import { Button } from "@/components/ui/button"
 import { copy, getVariant, track } from "@/lib/ab"
 import { DOCS, asset, doc } from "@/lib/links"
 
+/** Вводная строка частых вопросов: главная и faq.html. */
+export const FAQ_LEAD = "Нагрузка, работа без сети, вход, обновления и границы текущей версии."
+
 export const QA: [string, React.ReactNode][] = [
   ["Насколько клиент нагружает компьютер?",
     "Клиент работает фоном. На экране только значок в области уведомлений, окно «Ясность» сотрудник открывает сам. Точную нагрузку на вашем парке покажет пилот на нескольких компьютерах: интервал снимков и состав данных вы меняете в настройках отдела."],
@@ -80,7 +83,7 @@ export function DocsFaq() {
       <div className="py-16 md:py-20">
         <div className="wrap reveal flex flex-col items-center gap-5 text-center">
           <p className="max-w-[48ch] text-[17px] leading-relaxed text-muted-foreground">
-            Нагрузка, работа без сети, вход, обновления и границы текущей версии.
+            {FAQ_LEAD}
           </p>
           <Button asChild size="lg" variant="outline" className="h-12 px-6 text-[16px]">
             <a href={asset("faq.html")} onClick={() => track("cta", { where: "faq-link", offer: c.offer })}>

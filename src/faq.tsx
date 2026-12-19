@@ -7,7 +7,7 @@ import { ThemeProvider } from "@/components/theme-provider.tsx"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Logo } from "@/components/site/Logo"
 import { Footer } from "@/components/site/Footer"
-import { QA } from "@/components/site/Faq"
+import { FAQ_LEAD, QA } from "@/components/site/Faq"
 import { asset, doc } from "@/lib/links"
 
 const HOME = asset("")
@@ -35,7 +35,7 @@ export function FaqPage() {
           <div className="mb-10 text-center md:mb-12">
             <h1 className="h-sec text-balance">Частые вопросы</h1>
             <p className="mx-auto mt-4 max-w-[48ch] text-[17px] leading-relaxed text-muted-foreground">
-              Нагрузка, работа без сети, вход, обновления и границы текущей версии. Полный список в{" "}
+              {FAQ_LEAD} Полный список в{" "}
               <a className="link-grow text-[var(--primary-ink)]" href={doc("faq.html")}>
                 «Вопросах и ответах»
               </a>
