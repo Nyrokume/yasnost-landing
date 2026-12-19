@@ -3,12 +3,12 @@ import { NAV } from "./Header"
 import { DOCS, asset, doc } from "@/lib/links"
 
 const DOC_LINKS = [
-  { href: DOCS, label: "Обзор" },
-  { href: doc("roles.html"), label: "Роли и доступ" },
-  { href: doc("can.html"), label: "Возможности" },
-  { href: doc("architecture.html"), label: "Как устроено" },
+  { href: DOCS, label: "Что это" },
+  { href: doc("roles.html"), label: "Роли и права" },
+  { href: doc("can.html"), label: "Что можно и чего нельзя" },
+  { href: doc("architecture.html"), label: "Из чего состоит" },
   { href: doc("policies.html"), label: "Настройки учёта" },
-  { href: doc("install.html"), label: "Установка" },
+  { href: doc("install.html"), label: "Установка сервера" },
   { href: doc("privacy.html"), label: "Что собирается" },
   { href: doc("requirements.html"), label: "Требования" },
 ]
@@ -47,7 +47,7 @@ export function Footer({ home = "" }: { home?: string }) {
           <Col
             title="Справка"
             links={[
-              { href: doc("law.html"), label: "Положение и закон" },
+              { href: doc("law.html"), label: "Положение, лицензия и закон" },
               { href: doc("faq.html"), label: "Вопросы и ответы" },
               { href: asset("license.html"), label: "Лицензионное соглашение" },
               { href: "https://github.com/Nyrokume/yasnost-docs", label: "Исходники документации" },
