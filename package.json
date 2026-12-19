@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "prebuild": "npm run check:terminology",
     "build": "tsc -b && vite build",
     "lint": "eslint . && npm run check:terminology",
     "check:terminology": "node scripts/check-no-agent.mjs",
