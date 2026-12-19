@@ -80,7 +80,7 @@ export function DocsFaq() {
       <div className="py-16 md:py-20">
         <div className="wrap reveal flex flex-col items-center gap-5 text-center">
           <p className="max-w-[48ch] text-[17px] leading-relaxed text-muted-foreground">
-            Нагрузка, работа без сети, вход, версии сборок и границы текущей версии.
+            Нагрузка, работа без сети, вход, обновления и границы текущей версии.
           </p>
           <Button asChild size="lg" variant="outline" className="h-12 px-6 text-[16px]">
             <a href={asset("faq.html")} onClick={() => track("cta", { where: "faq-link", offer: c.offer })}>

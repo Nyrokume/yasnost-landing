@@ -35,7 +35,7 @@ export function FaqPage() {
           <div className="mb-10 text-center md:mb-12">
             <h1 className="h-sec text-balance">Частые вопросы</h1>
             <p className="mx-auto mt-4 max-w-[48ch] text-[17px] leading-relaxed text-muted-foreground">
-              Нагрузка, работа без сети, вход, версии сборок и границы текущей версии. Полный список в{" "}
+              Нагрузка, работа без сети, вход, обновления и границы текущей версии. Полный список в{" "}
               <a className="link-grow text-[var(--primary-ink)]" href={doc("faq.html")}>
                 «Вопросах и ответах»
               </a>

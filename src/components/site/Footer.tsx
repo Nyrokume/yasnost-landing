@@ -49,7 +49,7 @@ export function Footer({ home = "" }: { home?: string }) {
             links={[
               { href: doc("law.html"), label: "Положение, лицензия и закон" },
               { href: asset("faq.html"), label: "Частые вопросы" },
-              { href: doc("faq.html"), label: "Вопросы и ответы" },
+              { href: doc("faq.html"), label: "Все вопросы в документации" },
               { href: asset("license.html"), label: "Лицензионное соглашение" },
               { href: "https://github.com/Nyrokume/yasnost-docs", label: "Исходники документации" },
             ]}
