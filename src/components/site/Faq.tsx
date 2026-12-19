@@ -1,10 +1,9 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react"
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Button } from "@/components/ui/button"
 import { copy, getVariant, track } from "@/lib/ab"
 import { DOCS, asset, doc } from "@/lib/links"
 
-const QA: [string, React.ReactNode][] = [
+export const QA: [string, React.ReactNode][] = [
   ["Насколько клиент нагружает компьютер?",
     "Клиент работает фоном. На экране только значок в области уведомлений, окно «Ясность» сотрудник открывает сам. Точную нагрузку на вашем парке покажет пилот на нескольких компьютерах: интервал снимков и состав данных вы меняете в настройках отдела."],
   ["Что будет, если ноутбук неделю без сети?",
@@ -78,28 +77,17 @@ export function DocsFaq() {
         </div>
       </div>
 
-      <div className="py-20 md:py-28">
-        <div className="wrap max-w-[820px]">
-          <div className="reveal mb-10 text-center md:mb-12">
-            <h2 className="h-sec text-balance">Частые вопросы</h2>
-            <p className="mx-auto mt-4 max-w-[48ch] text-[17px] leading-relaxed text-muted-foreground">
-              Нагрузка, работа без сети, вход, версии сборок и границы текущей версии. Полный список в{" "}
-              <a className="link-grow text-[var(--primary-ink)]" href={doc("faq.html")}>
-                «Вопросах и ответах»
-              </a>
-              .
-            </p>
-          </div>
-          <Accordion type="single" collapsible defaultValue="q0" className="reveal">
-            {QA.map(([q, a], i) => (
-              <AccordionItem key={q} value={`q${i}`} className="border-border">
-                <AccordionTrigger className="py-5 text-left text-[18px] font-medium tracking-[-0.01em] md:text-[20px]">
-                  {q}
-                </AccordionTrigger>
-                <AccordionContent className="pb-6 text-[16px] leading-relaxed text-muted-foreground">{a}</AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+      <div className="py-16 md:py-20">
+        <div className="wrap reveal flex flex-col items-center gap-5 text-center">
+          <p className="max-w-[48ch] text-[17px] leading-relaxed text-muted-foreground">
+            Нагрузка, работа без сети, вход, версии сборок и границы текущей версии.
+          </p>
+          <Button asChild size="lg" variant="outline" className="h-12 px-6 text-[16px]">
+            <a href={asset("faq.html")} onClick={() => track("cta", { where: "faq-link", offer: c.offer })}>
+              Частые вопросы
+              <ArrowRight data-icon="inline-end" />
+            </a>
+          </Button>
         </div>
       </div>
     </section>

@@ -28,6 +28,7 @@ export default defineConfig({
       input: {
         main: resolve(import.meta.dirname, "index.html"),
         license: resolve(import.meta.dirname, "license.html"),
+        faq: resolve(import.meta.dirname, "faq.html"),
       },
     },
   },
