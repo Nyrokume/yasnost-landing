@@ -1,11 +1,10 @@
 import { StrictMode } from "react"
 import { createRoot } from "react-dom/client"
-import { ArrowLeft } from "lucide-react"
 
 import "./index.css"
 import { ThemeProvider } from "@/components/theme-provider.tsx"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
-import { Logo } from "@/components/site/Logo"
+import { Header } from "@/components/site/Header"
 import { Footer } from "@/components/site/Footer"
 import { FAQ_LEAD, QA } from "@/components/site/Faq"
 import { asset, doc } from "@/lib/links"
@@ -19,17 +18,7 @@ export function FaqPage() {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-card focus:px-3 focus:py-2">
         К содержанию
       </a>
-      <header className="border-b border-border bg-card">
-        <div className="wrap flex h-16 items-center justify-between gap-4">
-          <a href={HOME} className="rounded-md" aria-label="Ясность — на главную">
-            <Logo />
-          </a>
-          <a href={HOME} className="inline-flex items-center gap-1.5 text-[15px] text-muted-foreground hover:text-foreground">
-            <ArrowLeft className="size-4" aria-hidden="true" />
-            На главную
-          </a>
-        </div>
-      </header>
+      <Header current="faq" />
       <main id="main" className="py-14 md:py-20">
         <div className="wrap max-w-[820px]">
           <div className="mb-10 text-center md:mb-12">

@@ -1,19 +1,29 @@
 import { useEffect } from "react"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { Header } from "@/components/site/Header"
-import { Hero, Audience, Advantages, Product, Data, Safety, Rollout } from "@/components/site/Page"
+import { Hero, Records, ShortBlocks, FinalCta } from "@/components/site/Page"
 import { DiagramDefs } from "@/components/site/Diagram"
-import { DocsFaq } from "@/components/site/Faq"
 import { Footer } from "@/components/site/Footer"
 import { useReveal } from "@/hooks/use-reveal"
 import { usePointerFx } from "@/hooks/use-pointer-fx"
 import { copy, getVariant, track } from "@/lib/ab"
+import { OLD_ANCHORS, page } from "@/lib/links"
 
 export default function App() {
   useReveal()
   usePointerFx()
   useEffect(() => {
     track("exposure", { offer: copy[getVariant()].offer })
+  }, [])
+  useEffect(() => {
+    const go = () => {
+      const key = decodeURIComponent(location.hash.slice(1))
+      const to = OLD_ANCHORS[key]
+      if (to) location.replace(page(to))
+    }
+    go()
+    addEventListener("hashchange", go)
+    return () => removeEventListener("hashchange", go)
   }, [])
   return (
     <TooltipProvider>
@@ -24,13 +34,9 @@ export default function App() {
       <Header />
       <main id="main">
         <Hero />
-        <Audience />
-        <Advantages />
-        <Product />
-        <Data />
-        <Safety />
-        <Rollout />
-        <DocsFaq />
+        <Records />
+        <ShortBlocks />
+        <FinalCta />
       </main>
       <Footer />
     </TooltipProvider>

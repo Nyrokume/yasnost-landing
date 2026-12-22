@@ -3,17 +3,11 @@ import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetClose } from "@/components/ui/sheet"
 import { useTheme } from "@/components/theme-provider"
 import { Logo } from "./Logo"
-import { DOCS } from "@/lib/links"
+import { DOCS, PAGES, asset, page, type PageId } from "@/lib/links"
 import { track } from "@/lib/ab"
+import { cn } from "@/lib/utils"
 
-export const NAV = [
-  { href: "#simple", label: "Что делает" },
-  { href: "#solution", label: "Первый день" },
-  { href: "#product", label: "Как выглядит" },
-  { href: "#data", label: "Данные" },
-  { href: "#open", label: "Безопасность" },
-  { href: "#deploy", label: "Внедрение" },
-]
+export const NAV = PAGES.map((p) => ({ ...p, href: page(p.file) }))
 
 function ThemeToggle() {
   const { theme, setTheme } = useTheme()
@@ -32,19 +26,24 @@ function ThemeToggle() {
   )
 }
 
-export function Header() {
+export function Header({ current = "home" }: { current?: PageId }) {
+  const home = asset("")
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background">
       <div className="wrap flex h-16 items-center gap-6">
-        <a href="#top" className="rounded-md" aria-label="Ясность — наверх">
+        <a href={current === "home" ? "#top" : home} className="rounded-md" aria-label={current === "home" ? "Ясность — наверх" : "Ясность — на главную"}>
           <Logo />
         </a>
         <nav aria-label="Разделы" className="hidden flex-1 items-center gap-1 lg:flex">
           {NAV.map((n) => (
             <a
-              key={n.href}
+              key={n.id}
               href={n.href}
-              className="rounded-full px-3 py-2 text-[15px] text-muted-foreground transition-[color] duration-150 hover:text-foreground"
+              aria-current={n.id === current ? "page" : undefined}
+              className={cn(
+                "rounded-full px-3 py-2 text-[15px] transition-[color] duration-150 hover:text-foreground",
+                n.id === current ? "bg-[var(--primary-soft)] text-[var(--primary-ink)]" : "text-muted-foreground",
+              )}
             >
               {n.label}
             </a>
@@ -54,7 +53,7 @@ export function Header() {
           <ThemeToggle />
           <Button asChild className="hidden sm:inline-flex">
             <a href={DOCS} onClick={() => track("cta", { where: "header" })}>
-                            Документация
+              Документация
             </a>
           </Button>
           <Sheet>
@@ -71,8 +70,12 @@ export function Header() {
               </SheetHeader>
               <nav aria-label="Разделы" className="flex flex-col gap-1 px-4">
                 {NAV.map((n) => (
-                  <SheetClose asChild key={n.href}>
-                    <a href={n.href} className="rounded-md px-3 py-3 text-base hover:bg-muted">
+                  <SheetClose asChild key={n.id}>
+                    <a
+                      href={n.href}
+                      aria-current={n.id === current ? "page" : undefined}
+                      className={cn("rounded-md px-3 py-3 text-base hover:bg-muted", n.id === current && "bg-[var(--primary-soft)] text-[var(--primary-ink)]")}
+                    >
                       {n.label}
                     </a>
                   </SheetClose>

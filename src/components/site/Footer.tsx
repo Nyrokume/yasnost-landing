@@ -1,6 +1,5 @@
 import { Logo } from "./Logo"
-import { NAV } from "./Header"
-import { DOCS, asset, doc } from "@/lib/links"
+import { DOCS, PAGES, asset, doc } from "@/lib/links"
 
 const DOC_LINKS = [
   { href: DOCS, label: "Что это" },
@@ -31,7 +30,8 @@ function Col({ title, links }: { title: string; links: { href: string; label: st
 }
 
 // home — адрес главной для ссылок «На странице», когда подвал стоит на другой странице (соглашение)
-export function Footer({ home = "" }: { home?: string }) {
+export function Footer(_props: { home?: string } = {}) {
+  void _props
   return (
     <footer className="border-t border-border bg-card pt-12 pb-[max(clamp(24px,5vw,64px),env(safe-area-inset-bottom))]">
       <div className="wrap">
@@ -42,7 +42,7 @@ export function Footer({ home = "" }: { home?: string }) {
               Открытый учёт рабочего времени. Сервер, база и снимки остаются в контуре вашей компании.
             </p>
           </div>
-          <Col title={home ? "На главной" : "На странице"} links={NAV.map((n) => ({ ...n, href: home + n.href }))} />
+          <Col title="Разделы" links={PAGES.map((n) => ({ href: asset(n.file), label: n.label }))} />
           <Col title="Документация" links={DOC_LINKS} />
           <Col
             title="Справка"
